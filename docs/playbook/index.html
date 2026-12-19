@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CCAR-F 문제 상황별 대응</title>
+<meta name="claude:search" content="CCAR-F 시험의 30개 Task마다 문제와 적절한 대응을 두 칸짜리 표로 정리한 영어·한국어 치트시트. 도메인 탭, 언어 선택, 검색, 대응 가리기 기능이 있다.">
+<style>
+:root{--bg:#fff;--head:#f2f2f2;--ink:#222;--sub:#666;--line:#e4e4e4;--c:#3b4a8c}
+@media(prefers-color-scheme:dark){:root{--bg:#17191c;--head:#25282d;--ink:#e8e8e6;--sub:#9aa1a9;--line:#33373d;--c:#9fb0ff}}
+:root[data-theme="light"]{--bg:#fff;--head:#f2f2f2;--ink:#222;--sub:#666;--line:#e4e4e4;--c:#3b4a8c}
+:root[data-theme="dark"]{--bg:#17191c;--head:#25282d;--ink:#e8e8e6;--sub:#9aa1a9;--line:#33373d;--c:#9fb0ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:820px;margin:0 auto;padding:16px 12px 60px}
+h1{font-size:22px;margin:4px 0 10px}
+h2{font-size:14px;color:var(--sub);margin:28px 0 0;font-weight:600}
+h3{font-size:18px;margin:20px 0 8px}
+h3 b{color:var(--c);margin-right:8px}
+nav{position:sticky;top:0;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line);z-index:2}
+.row{display:flex;gap:6px;margin:3px 0;overflow-x:auto}
+button,input{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px}
+button{cursor:pointer;flex:none}
+input{width:100%;margin-top:3px}
+button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:var(--bg);font-weight:600}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{background:var(--head);padding:8px}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{width:45%}
+.en,.ko{display:block}
+.ko{color:var(--sub);font-size:14px}
+body.lang-en .ko,body.lang-ko .en{display:none}
+body.lang-ko .ko{color:var(--ink);font-size:15px}
+code{font:.9em ui-monospace,Consolas,monospace}
+body.hide td+td{cursor:pointer}
+body.hide tr:not(.show) td+td span{filter:blur(6px);user-select:none}
+</style>
+</head>
+<body>
+<main>
+<h1>문제별 적절한 대응 방법</h1>
+<nav>
+<div class="row" id="tabs"></div>
+<div class="row">
+<button data-lang="" aria-pressed="true">영문+한글</button>
+<button data-lang="lang-en" aria-pressed="false">English</button>
+<button data-lang="lang-ko" aria-pressed="false">한글</button>
+<button id="hide" aria-pressed="false">대응 가리기</button>
+</div>
+<input id="q" type="search" placeholder="검색 (예: retry, hook, 에스컬레이션)" aria-label="검색">
+</nav>
+<div id="list"></div>
+</main>
+<script>
+const DOM=["D1 Agentic Architecture & Orchestration (27%)","D2 Tool Design & MCP Integration (18%)","D3 Claude Code Configuration & Workflows (20%)","D4 Prompt Engineering & Structured Output (20%)","D5 Context Management & Reliability (15%)"];
+// [task, 제목, [[문제 EN, 문제 KO, 대응 EN, 대응 KO]]]
+const T=[
+["1.1","Agentic Loop",[
+["Loop stops while a tool call is pending","tool 호출이 남았는데 loop가 끝남","Continue on `stop_reason: tool_use`","`stop_reason`이 `tool_use`면 계속"],
+["Unclear when to stop","언제 끝낼지 모호함","Stop on `end_turn`","`end_turn`에서 종료"],
+["Model ignores a tool result","tool 결과를 반영 못 함","Append result to history","결과를 대화 이력에 추가"],
+["Completion judged from text","문장을 읽고 완료 판단","Use `stop_reason`, not text","텍스트 말고 `stop_reason`"],
+["Runaway loop","loop가 끝없이 돎","Iteration cap as backup only","반복 상한은 보조 안전장치로만"]]],
+["1.2","Coordinator–Subagent",[
+["Report covers only part of the topic","결과가 주제의 일부만 다룸","Fix coordinator decomposition","coordinator의 작업 분해 수정"],
+["Subagents duplicate work","subagent 작업이 겹침","Partition scope by subtopic or source","하위 주제·출처로 범위 분할"],
+["Simple query runs the full pipeline","간단한 질문에도 전체 실행","Dynamic subagent selection","필요한 subagent만 선택"],
+["Gaps in synthesis","종합 결과에 빈틈","Evaluate, re-delegate, re-synthesize","빈틈 확인 → 재위임 → 재종합"],
+["Hard to trace errors","에러 추적이 어려움","Route everything through coordinator","모든 통신을 coordinator 경유"]]],
+["1.3","Subagent Context",[
+["Subagent does not know earlier findings","subagent가 이전 결과를 모름","Pass findings in its prompt","prompt에 결과를 직접 전달"],
+["Citations lost between agents","agent 사이에서 출처 유실","Structured content + metadata","내용과 출처를 구조화해 전달"],
+["Coordinator cannot spawn subagents","subagent를 못 만듦","Add `Task` to `allowedTools`","`allowedTools`에 `Task` 추가"],
+["Parallel work runs sequentially","병렬 작업이 순차 실행","Multiple `Task` calls in one response","한 응답에 `Task` 여러 개"],
+["Subagent cannot adapt","subagent가 융통성이 없음","Give goals and quality criteria","절차 대신 목표·품질 기준"]]],
+["1.4","Enforcement & Handoff",[
+["A required order is sometimes skipped","필수 순서를 가끔 건너뜀","Programmatic prerequisite gate","코드로 선행 조건 차단"],
+["Refund before identity check","본인 확인 전 환불","Block `process_refund` until verified","확인 전까지 `process_refund` 차단"],
+["Customer raises several issues at once","한 번에 여러 문의","Split, investigate in parallel, one answer","항목 분리 → 병렬 조사 → 통합 답변"],
+["Human cannot see the transcript","상담원이 대화를 못 봄","Structured handoff summary","구조화된 인계 요약"]]],
+["1.5","Agent SDK Hooks",[
+["Mixed date and status formats","날짜·상태 형식이 제각각","`PostToolUse` normalization","`PostToolUse`로 정규화"],
+["Over-limit refund attempted","한도 초과 환불 시도","Tool call interception + escalate","호출 차단 + 에스컬레이션"],
+["Rule must never be broken","규칙을 절대 어기면 안 됨","Hook (deterministic)","hook (결정적 보장)"],
+["Soft style preference","어겨도 되는 선호 사항","Prompt instruction","prompt 지시"]]],
+["1.6","Task Decomposition",[
+["Predictable multi-step review","절차가 예측 가능한 리뷰","Prompt chaining","prompt chaining"],
+["Open-ended investigation","결과를 봐야 다음이 정해지는 조사","Dynamic decomposition","dynamic decomposition"],
+["Shallow review of many files","파일이 많아 리뷰가 얕음","Per-file pass + integration pass","파일별 pass + 통합 pass"],
+["Vague large task","범위가 막연한 큰 작업","Map, prioritize, adapt","구조 파악 → 우선순위 → 조정"]]],
+["1.7","Session State",[
+["Continue yesterday's investigation","어제 조사를 이어감","`--resume <session-name>`","`--resume 세션이름`"],
+["Compare two approaches","두 방식을 비교","`fork_session`","`fork_session`"],
+["Tool results are stale","tool 결과가 낡음","New session + structured summary","새 세션 + 구조화 요약"],
+["A few files changed","일부 파일만 바뀜","Resume and name the changed files","resume 후 바뀐 파일 알려주기"]]],
+["2.1","Tool Descriptions",[
+["Wrong tool among similar ones","비슷한 tool을 잘못 고름","Improve descriptions first","설명부터 개선"],
+["Two tools overlap","두 tool의 기능이 겹침","Rename and rewrite","이름 변경 + 설명 재작성"],
+["One generic tool does too much","범용 tool 하나가 너무 많은 일","Split by purpose","목적별로 분리"],
+["System prompt keyword skews selection","system prompt 단어가 선택을 흔듦","Review the system prompt","system prompt 문구 점검"]]],
+["2.2","Structured Errors",[
+["Generic \"Operation failed\"","뭉뚱그린 실패 메시지","`isError` + `errorCategory` + `isRetryable`","`isError` + 유형 + 재시도 가능 여부"],
+["Timeout","타임아웃","Retryable: retry locally","재시도 가능: 자체 재시도"],
+["Invalid input","잘못된 입력","Fix input, then retry","입력 수정 후 재시도"],
+["Business rule violation","업무 규칙 위반","No retry + customer-friendly reason","재시도 금지 + 고객용 설명"],
+["No matching records","일치하는 결과 없음","Successful empty result","에러가 아닌 빈 성공 결과"]]],
+["2.3","Tool Distribution & tool_choice",[
+["Too many tools","tool이 너무 많음","4–5 role-specific tools","역할별 4~5개"],
+["Agent uses tools outside its role","역할 밖 tool 사용","Restrict tool access","tool 접근 제한"],
+["Frequent small cross-role need","자주 필요한 다른 역할 기능","Narrow tool such as `verify_fact`","`verify_fact` 같은 좁은 tool"],
+["Text returned instead of tool call","tool 대신 글로 답함","`tool_choice: \"any\"`","`tool_choice: \"any\"`"],
+["A specific tool must run first","특정 tool이 먼저 실행돼야 함","Forced tool selection","forced 지정"]]],
+["2.4","MCP Servers",[
+["Team needs a shared server","팀 공용 서버","Project `.mcp.json`","프로젝트 `.mcp.json`"],
+["Personal experimental server","개인 실험 서버","`~/.claude.json`","`~/.claude.json`"],
+["Secret token","비밀 토큰","`${ENV_VAR}` expansion","환경변수 확장"],
+["Many exploratory calls","탐색 호출이 많음","Expose MCP resources","MCP resource로 목록 노출"],
+["Agent prefers Grep over MCP tool","MCP tool 대신 Grep 사용","Richer MCP tool description","MCP tool 설명 보강"],
+["Standard integration (Jira)","표준 연동(Jira)","Use a community server","기존 community 서버"]]],
+["2.5","Built-in Tools",[
+["Search file contents","파일 내용 검색","`Grep`","`Grep`"],
+["Find files by name pattern","파일 이름 패턴 검색","`Glob`","`Glob`"],
+["Targeted change","부분 수정","`Edit`","`Edit`"],
+["`Edit` match is not unique","`Edit` 대상이 여러 곳","`Read` + `Write`","`Read` + `Write`"],
+["Understand an unfamiliar codebase","낯선 코드 파악","`Grep` entry points, then `Read`","`Grep`으로 진입점 → `Read`"]]],
+["3.1","CLAUDE.md Hierarchy",[
+["Teammate misses the rules","팀원에게 규칙 미적용","Move to project `CLAUDE.md`","프로젝트 `CLAUDE.md`로 이동"],
+["Personal preference","개인 취향","`~/.claude/CLAUDE.md`","`~/.claude/CLAUDE.md`"],
+["`CLAUDE.md` too large","`CLAUDE.md`가 너무 큼","Split into `.claude/rules/`","`.claude/rules/`로 분리"],
+["Package-specific standards","패키지별 표준","`@import`","`@import`"],
+["Behavior differs between sessions","세션마다 동작이 다름","Check with `/memory`","`/memory`로 확인"]]],
+["3.2","Commands & Skills",[
+["Team command","팀 공용 command","`.claude/commands/`","`.claude/commands/`"],
+["Personal command","개인 command","`~/.claude/commands/`","`~/.claude/commands/`"],
+["Verbose skill output","skill 출력이 장황함","`context: fork`","`context: fork`"],
+["Skill must be limited","skill의 tool을 제한","`allowed-tools`","`allowed-tools`"],
+["User forgets the argument","인자를 빼먹음","`argument-hint`","`argument-hint`"],
+["Always-on standard","항상 적용할 표준","`CLAUDE.md`, not a skill","skill 말고 `CLAUDE.md`"]]],
+["3.3","Path-specific Rules",[
+["Rules only for one file type","특정 파일 유형에만 적용","`paths` glob in `.claude/rules/`","rules의 `paths` glob"],
+["Files scattered across folders","파일이 여러 폴더에 분산","`**/*.test.tsx`","`**/*.test.tsx`"],
+["Irrelevant rules waste context","관계없는 규칙이 context 차지","Conditional loading","조건부 로드"]]],
+["3.4","Plan Mode vs Direct",[
+["Large multi-file migration","여러 파일의 대규모 이전","Plan mode","plan mode"],
+["Several valid architectures","설계 선택지가 여럿","Plan mode","plan mode"],
+["Single bug with clear stack trace","원인이 분명한 버그","Direct execution","직접 실행"],
+["Verbose discovery phase","탐색 출력이 많음","Explore subagent","Explore subagent"]]],
+["3.5","Iterative Refinement",[
+["Prose is interpreted inconsistently","설명이 매번 다르게 해석됨","2–3 input/output examples","입출력 예시 2~3개"],
+["Behavior needs to be exact","동작이 정확해야 함","Write tests, share failures","테스트 작성 → 실패 공유"],
+["Unfamiliar domain","잘 모르는 영역","Interview pattern","interview pattern"],
+["Interacting bugs","서로 얽힌 문제","Fix all in one message","한 메시지에 모두"],
+["Independent bugs","독립된 문제","Fix one at a time","하나씩 순서대로"]]],
+["3.6","CI/CD",[
+["Job hangs for input","입력 대기로 멈춤","`-p` / `--print`","`-p` / `--print`"],
+["Output must be machine-readable","기계가 읽을 출력","`--output-format json` + `--json-schema`","`--output-format json` + `--json-schema`"],
+["Duplicate review comments","리뷰 지적이 중복","Provide prior findings","이전 지적 전달"],
+["Duplicate generated tests","이미 있는 테스트를 또 생성","Provide existing tests","기존 테스트 전달"],
+["Low-value tests","쓸모없는 테스트","Standards in `CLAUDE.md`","`CLAUDE.md`에 기준 명시"],
+["Self-review misses issues","자기 리뷰가 놓침","Independent review instance","별도 instance가 리뷰"]]],
+["4.1","Explicit Criteria",[
+["Vague review result","리뷰 결과가 모호함","Explicit report / skip criteria","보고·제외 기준 명시"],
+["Many false positives","오탐이 많음","Disable noisy category, then fix","해당 범주 끄고 개선"],
+["Inconsistent severity","심각도가 들쭉날쭉","Code examples per level","수준별 코드 예시"],
+["\"Be conservative\" has no effect","\"보수적으로\"가 안 통함","Categorical criteria","범주형 기준으로 교체"]]],
+["4.2","Few-shot",[
+["Inconsistent output format","출력 형식이 제각각","Examples of the exact format","원하는 형식의 예시"],
+["Ambiguous cases judged wrongly","애매한 경우를 잘못 판단","2–4 examples with reasoning","이유를 담은 예시 2~4개"],
+["Good code flagged as a bug","정상 코드를 문제로 지적","Show acceptable vs real issue","정상과 문제를 대비한 예시"],
+["Empty fields from varied documents","문서 형식이 달라 값 누락","Examples of each structure","구조별 추출 예시"]]],
+["4.3","Structured Output",[
+["Broken JSON","JSON이 깨짐","`tool_use` + JSON schema","`tool_use` + JSON schema"],
+["Invented values","없는 값을 지어냄","Optional / nullable field","optional / nullable 필드"],
+["Category not in the list","목록에 없는 분류","`\"other\"` + detail field","`\"other\"` + 상세 필드"],
+["Ambiguous value","판단이 애매함","`\"unclear\"` enum","`\"unclear\"` enum"],
+["Unknown document type","문서 유형을 모름","`tool_choice: \"any\"`","`tool_choice: \"any\"`"],
+["Inconsistent source formats","원문 표기가 제각각","Normalization rules in prompt","prompt에 정규화 규칙"]]],
+["4.4","Validation & Retry",[
+["JSON syntax error","JSON 문법 오류","`tool_use` + JSON Schema","`tool_use` + JSON Schema"],
+["Wrong field type","필드 타입 오류","Schema / Pydantic validation","Schema / Pydantic 검증"],
+["Line items do not sum to total","항목 합계 오류","Semantic validation + retry","의미 검증 + 재시도"],
+["Value placed in the wrong field","값이 잘못된 필드에 들어감","Error feedback + retry","검증 에러 전달 + 재시도"],
+["Dates in an impossible order","날짜 순서가 논리적으로 틀림","Cross-field validator + retry","필드 간 검증 + 재시도"],
+["Information absent from source","원본에 정보가 없음","`null` or human review (no retry)","`null` 또는 사람 검토 (재시도 X)"],
+["Source contradicts itself","원본 자체가 모순","Flag conflict + human review","충돌 표시 + 필요 시 사람 검토"],
+["Same false positive repeats","같은 오탐 반복","`detected_pattern` analysis + prompt fix","`detected_pattern` 분석 + prompt 개선"]]],
+["4.5","Batch Processing",[
+["Overnight or weekly job","야간·주간 작업","Message Batches API","Message Batches API"],
+["User or merge is waiting","사람이나 merge가 대기","Synchronous API","동기 API"],
+["30-hour SLA","30시간 SLA","Submit every 4 hours","4시간 간격 제출"],
+["Some requests failed","일부 요청 실패","Resubmit failures by `custom_id`","`custom_id`로 실패분만 재제출"],
+["Document too long","문서가 너무 김","Chunk and resubmit","나눠서 재제출"],
+["Large volume, untested prompt","대량인데 prompt 미검증","Refine on a sample first","sample로 먼저 다듬기"],
+["Needs multi-turn tool calls","여러 번의 tool 호출 필요","Not batch","batch 부적합"]]],
+["4.6","Multi-instance Review",[
+["Model approves its own code","자기 코드를 통과시킴","Independent instance","독립 instance"],
+["Large multi-file review","파일이 많은 리뷰","Per-file + cross-file passes","파일별 + 파일 간 pass"],
+["Contradictory findings","지적끼리 모순","Split into focused passes","초점별로 pass 분리"],
+["Which findings need a human","무엇을 사람이 볼지","Confidence per finding","finding별 confidence"]]],
+["5.1","Context Management",[
+["Numbers lost in summaries","요약하며 숫자 유실","Case facts block","case facts 블록"],
+["Middle content missed","중간 내용 누락","Summary first + section headers","요약을 앞에 + 섹션 제목"],
+["Bulky tool output","tool 출력이 너무 큼","Keep relevant fields only","필요한 필드만 남김"],
+["Model forgets the conversation","앞 대화를 모름","Send full history","전체 이력 전달"],
+["Downstream agent has little context","다음 agent의 context가 부족","Return structured key facts","핵심만 구조화해 반환"]]],
+["5.2","Escalation",[
+["Customer asks for a human","고객이 상담원 요청","Escalate immediately","즉시 에스컬레이션"],
+["Frustrated but solvable","화났지만 해결 가능","Acknowledge + resolve","공감 + 해결"],
+["Customer insists again","다시 요청함","Escalate","에스컬레이션"],
+["Policy silent or ambiguous","정책에 없거나 모호","Escalate","에스컬레이션"],
+["Multiple customer matches","고객이 여러 명 조회","Ask for another identifier","추가 식별 정보 요청"],
+["Unclear when to escalate","기준이 불분명","Criteria + few-shot","명시 기준 + few-shot"]]],
+["5.3","Error Propagation",[
+["Transient failure","일시 오류","Local retry","subagent에서 재시도"],
+["Cannot recover","복구 불가","Failure type + attempted + partial results","실패 유형 + 시도 + 부분 결과"],
+["Empty result looks like failure","빈 결과와 실패 혼동","Distinguish the two","둘을 구분해 보고"],
+["One source unavailable","출처 하나 사용 불가","Continue + annotate coverage gap","계속 진행 + 공백 표시"]]],
+["5.4","Large Codebase",[
+["Answers turn generic","답이 일반론이 됨","Scratchpad file","scratchpad 파일"],
+["Verbose exploration","탐색 출력이 많음","Delegate to subagents","subagent 위임"],
+["Context is filling up","context가 차오름","`/compact`","`/compact`"],
+["Crash during a long task","긴 작업 중 중단","State manifest and reload","manifest 저장 후 복구"],
+["Next phase needs prior findings","다음 단계에 이전 결과 필요","Inject a summary","요약을 주입"]]],
+["5.5","Human Review",[
+["High overall accuracy hides weak spots","평균이 약점을 가림","Accuracy by type and field","유형·필드별 정확도"],
+["Errors in high-confidence results","고신뢰 결과의 오류","Stratified random sampling","stratified random sampling"],
+["Confidence threshold is arbitrary","임계값이 근거 없음","Calibrate on labeled set","labeled set으로 보정"],
+["Limited reviewers","검토 인력 부족","Route low-confidence and ambiguous first","낮은 신뢰·모호한 것 우선"]]],
+["5.6","Provenance",[
+["Sources lost in synthesis","종합하며 출처 유실","Claim–source mapping","claim–source mapping"],
+["Sources disagree","출처끼리 상충","Report both with attribution","둘 다 출처와 함께 표시"],
+["Old and new figures look conflicting","시점 차이가 모순처럼 보임","Require publication dates","발행 날짜 필수"],
+["Certain and disputed mixed","확실한 것과 논쟁이 섞임","Separate sections","섹션 분리"],
+["Everything flattened to prose","모두 같은 형식","Table, prose or list by content","내용에 맞게 표·문장·목록"]]]
+];
+const $=s=>document.querySelector(s);
+const md=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/`([^`]+)`/g,"<code>$1</code>");
+const cell=(en,ko)=>`<td><span class="en" lang="en">${md(en)}</span>${en===ko?`<span class="ko same">${md(ko)}</span>`:`<span class="ko">${md(ko)}</span>`}</td>`;
+let dom=1;
+const tabs=$("#tabs"),list=$("#list"),q=$("#q");
+["전체","D1","D2","D3","D4","D5"].forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>{dom=i;q.value="";render();scrollTo(0,0)};tabs.appendChild(b)});
+function render(){
+  const k=q.value.trim().toLowerCase();
+  [...tabs.children].forEach((b,i)=>b.setAttribute("aria-pressed",!k&&i===dom));
+  let html="",last=0;
+  for(const [id,title,rows] of T){
+    const d=+id[0];
+    if(!k&&dom&&d!==dom)continue;
+    const hit=k&&!(id+" "+title).toLowerCase().includes(k)?rows.filter(r=>r.join(" ").toLowerCase().includes(k)):rows;
+    if(!hit.length)continue;
+    if(d!==last){html+=`<h2>${DOM[d-1].replace("&","&amp;")}</h2>`;last=d}
+    html+=`<h3><b>${id}</b>${title.replace("&","&amp;")}</h3><table><tr><th>문제</th><th>적절한 대응</th></tr>${hit.map(r=>`<tr>${cell(r[0],r[1])}${cell(r[2],r[3])}</tr>`).join("")}</table>`;
+  }
+  list.innerHTML=html||"<p>검색 결과가 없습니다.</p>";
+}
+q.oninput=render;
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{
+  document.body.classList.remove("lang-en","lang-ko");
+  if(b.dataset.lang)document.body.classList.add(b.dataset.lang);
+  document.querySelectorAll("[data-lang]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+});
+$("#hide").onclick=e=>{e.target.setAttribute("aria-pressed",document.body.classList.toggle("hide"))};
+list.onclick=e=>{const r=e.target.closest("tr");if(r&&document.body.classList.contains("hide"))r.classList.toggle("show")};
+document.head.insertAdjacentHTML("beforeend","<style>body:not(.lang-ko) .ko.same{display:none}</style>");
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CCAR-F 핵심개념 마인드맵</title>
+<meta name="claude:search" content="CCAR-F 시험의 5개 도메인, 30개 Task를 마인드맵으로 정리한 학습 페이지. Task마다 기억할 것과 Anti-pattern을 색과 기호로 구분한다. 도메인 탭, 필터, 가리고 맞히기 모드가 있는 치트시트.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1f2328;--sub:#646b73;--line:#cfcbc0;--ok:#1d6b47;--okbg:#e8f4ee;--no:#a3302a;--nobg:#fbecea;--c:#3b4a8c}
+@media(prefers-color-scheme:dark){:root{--bg:#16181b;--card:#1f2226;--ink:#e8e8e6;--sub:#9aa1a9;--line:#41464d;--ok:#7fd1a8;--okbg:#17302434;--no:#f19a93;--nobg:#4a201d55;--c:#9fb0ff}}
+:root[data-theme="light"]{--bg:#f7f6f2;--card:#fff;--ink:#1f2328;--sub:#646b73;--line:#cfcbc0;--ok:#1d6b47;--okbg:#e8f4ee;--no:#a3302a;--nobg:#fbecea;--c:#3b4a8c}
+:root[data-theme="dark"]{--bg:#16181b;--card:#1f2226;--ink:#e8e8e6;--sub:#9aa1a9;--line:#41464d;--ok:#7fd1a8;--okbg:#17302434;--no:#f19a93;--nobg:#4a201d55;--c:#9fb0ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1040px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:22px;margin:4px 0}
+p.lead{color:var(--sub);margin:0 0 12px}
+nav{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:3px 0}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:var(--bg);font-weight:600}
+.root{display:inline-block;background:var(--c);color:var(--bg);border-radius:14px;padding:10px 18px;font-weight:700;margin-top:16px}
+.rule{margin:10px 0 0;padding:10px 14px;border:1px dashed var(--c);border-radius:10px;background:var(--card)}
+.tree{margin-left:14px;border-left:2px solid var(--line);padding:14px 0 0 18px}
+.task{position:relative;margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.task:before{content:"";position:absolute;left:-20px;top:22px;width:19px;border-top:2px solid var(--line)}
+summary{cursor:pointer;padding:10px 14px;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary b{color:var(--c);margin-right:6px}
+summary small{display:block;font-weight:400;color:var(--sub)}
+.leaves{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 12px}
+.leaf{border-radius:10px;padding:8px 10px}
+.leaf.ok{background:var(--okbg)}.leaf.no{background:var(--nobg)}
+.leaf h4{margin:0 0 2px;font-size:13px}
+.ok h4{color:var(--ok)}.no h4{color:var(--no)}
+ul{margin:0;padding-left:18px}
+li{margin:3px 0;border-radius:4px}
+code{font:.9em ui-monospace,Consolas,monospace}
+body.onlyok .leaf.no,body.onlyno .leaf.ok{display:none}
+body.onlyok .leaves,body.onlyno .leaves{grid-template-columns:1fr}
+body.hide li{filter:blur(5px);cursor:pointer;user-select:none}
+body.hide li.show{filter:none}
+@media(max-width:700px){nav .row{flex-wrap:nowrap;overflow-x:auto}nav button{flex:none}.leaves{grid-template-columns:1fr}.tree{margin-left:6px;padding-left:12px}.task:before{left:-14px;width:13px}}
+</style>
+</head>
+<body>
+<main>
+<h1>CCAR-F 핵심개념 마인드맵</h1>
+<p class="lead">Exam Guide v1.0의 5개 도메인, 30개 Task. <span style="color:var(--ok)">✓ 기억할 것</span>과 <span style="color:var(--no)">✗ Anti-pattern</span>을 구분했습니다. Anti-pattern에는 Guide가 직접 지목한 것 외에, 기억할 것을 뒤집어 정리한 함정도 들어 있습니다.</p>
+<nav>
+<div class="row" id="tabs"></div>
+<div class="row">
+<button data-f="" aria-pressed="true">둘 다</button>
+<button data-f="onlyok" aria-pressed="false">✓ 만</button>
+<button data-f="onlyno" aria-pressed="false">✗ 만</button>
+<button id="hide" aria-pressed="false">가리고 맞히기</button>
+<button id="fold">모두 접기/펴기</button>
+</div>
+</nav>
+<div id="map"></div>
+</main>
+<script>
+// [id, 제목, 한 줄 질문, [기억할 것], [anti-pattern]]
+const D=[
+{n:"D1",t:"Agentic Architecture & Orchestration",w:"27%",r:"보장이 필요하면 코드(hook·gate), 판단이 필요하면 모델. subagent는 넘겨준 것만 안다.",k:[
+["1.1","Agentic loop","루프는 언제 끝나나?",["<code>stop_reason</code>이 <code>tool_use</code>면 계속, <code>end_turn</code>이면 종료","tool 결과를 대화 이력에 붙여 다음 판단에 쓰게 한다","다음 tool은 모델이 맥락을 보고 고른다"],["응답 문장(\"완료했습니다\")을 읽어 종료 판단","반복 횟수 상한을 주된 종료 수단으로 사용","assistant 텍스트가 있으면 끝난 것으로 간주"]],
+["1.2","Coordinator-subagent","누가 조율하나?",["hub-and-spoke: 모든 통신·에러는 coordinator를 거친다","질문에 맞춰 필요한 subagent만 고른다","결과의 빈틈을 보고 다시 위임(반복 정제)","주제·출처를 나눠 중복을 줄인다"],["항상 전체 파이프라인 실행","너무 좁은 분해 → 넓은 주제의 일부가 빠짐","subagent끼리 직접 통신","subagent가 coordinator 이력을 안다고 가정"]],
+["1.3","Subagent 호출과 context","무엇을 넘겨주나?",["<code>allowedTools</code>에 <code>Task</code>가 있어야 spawn 가능","필요한 이전 결과를 prompt에 직접 넣는다","내용과 출처(URL·페이지)를 구조화해 전달","병렬 실행 = 한 응답에 Task 호출 여러 개","절차보다 목표와 품질 기준을 준다"],["context 자동 상속·메모리 공유를 기대","여러 턴에 나눠 하나씩 호출하고 병렬이라 생각","단계별 지시를 빽빽하게 적어 적응력을 없앰"]],
+["1.4","Enforcement와 handoff","반드시 지켜야 하나?",["본인확인→환불 같은 순서는 programmatic gate로 차단","복합 요청은 항목별로 나눠 조사 후 하나로 답변","사람에게 넘길 땐 구조화 요약(고객 ID, 원인, 금액, 권장 조치)"],["system prompt에 \"반드시\"라고만 적기(실패율이 0이 아님)","few-shot 예시로 순서를 보장하려 함","대화 기록을 못 보는 상담원에게 요약 없이 전달"]],
+["1.5","Agent SDK hooks","어디서 가로채나?",["<code>PostToolUse</code>: 결과 형식(timestamp, 상태 코드)을 모델이 보기 전에 정규화","tool 호출 가로채기: 한도 초과 환불 차단 후 사람에게 우회","hook = 결정적 보장, prompt = 확률적 준수"],["업무 규칙 준수를 prompt에만 맡김","형식 변환을 모델이 알아서 하게 둠","이미 실행된 뒤의 hook으로 실행을 막으려 함"]],
+["1.6","Task decomposition","고정인가, 적응인가?",["예측 가능한 작업 → prompt chaining","열린 조사 → 발견에 따라 계획을 바꾸는 dynamic decomposition","큰 리뷰 → 파일별 pass + 파일 간 통합 pass"],["수십 파일을 한 번에 리뷰(attention dilution)","열린 문제에 고정 순서 파이프라인","구조 파악 없이 바로 작업 시작"]],
+["1.7","세션 resume·fork","이전 context가 아직 맞나?",["대부분 유효 → <code>--resume 세션이름</code>","같은 분석에서 두 방향 비교 → <code>fork_session</code>","결과가 낡음 → 새 세션 + 구조화 요약","resume하면 바뀐 파일을 알려준다"],["낡은 tool 결과를 가진 채 그냥 resume","바뀐 파일 몇 개 때문에 전체 재탐색","두 접근을 한 세션에서 섞어 실험"]]]},
+{n:"D2",t:"Tool Design & MCP Integration",w:"18%",r:"tool 선택 문제는 설명(description)부터 고친다. 에러는 구조화하고, tool은 역할만큼만.",k:[
+["2.1","Tool 설명","모델은 무엇을 보고 고르나?",["description이 선택의 1차 근거","입력 형식, 예시, edge case, 비슷한 tool과의 경계를 적는다","겹치면 이름·설명 변경, 범용 tool은 목적별로 분리","system prompt의 키워드 지시가 선택을 흔드는지 점검"],["한 줄짜리 설명","거의 같은 설명을 가진 두 tool","잘못 고를 때 라우팅 분류기부터 만들기","비슷한 tool을 하나로 무작정 합치기"]],
+["2.2","구조화 에러","agent가 다음 행동을 정할 수 있나?",["MCP <code>isError</code> + <code>errorCategory</code>, <code>isRetryable</code>, 설명","transient / validation / business / permission 구분","업무 규칙 위반은 재시도 불가 + 고객용 설명","접근 실패와 \"결과 없음\"(성공)을 구분"],["모든 실패에 \"Operation failed\"","타임아웃을 빈 목록 성공으로 반환","재시도해도 안 되는 에러를 반복 재시도"]],
+["2.3","Tool 분배와 tool_choice","몇 개를, 누구에게?",["역할당 필요한 tool만(4~5개 수준)","자주 필요한 교차 기능은 좁은 tool(<code>verify_fact</code>)로 제공","<code>auto</code> 텍스트 가능 / <code>any</code> 아무 tool 필수 / forced 지정 tool 필수","범용 <code>fetch_url</code>보다 검증하는 <code>load_document</code>"],["한 agent에 18개씩 몰아주기","종합 agent에 웹 검색 전체 권한","tool 호출이 꼭 필요한데 <code>auto</code>"]],
+["2.4","MCP 서버 연동","팀 것인가, 내 것인가?",["팀 공유 → 프로젝트 <code>.mcp.json</code> / 개인·실험 → <code>~/.claude.json</code>","비밀값은 <code>${GITHUB_TOKEN}</code> 환경변수 확장","목록성 데이터는 MCP resource로 노출(탐색 호출 감소)","Jira 같은 표준 연동은 기존 community 서버","MCP tool 설명을 자세히 써야 Grep에 밀리지 않음"],["토큰을 <code>.mcp.json</code>에 직접 커밋","팀 서버를 개인 설정에 두기","표준 연동을 직접 개발"]],
+["2.5","Built-in tools","내용인가, 경로인가?",["Grep = 파일 <b>내용</b> 검색, Glob = 파일 <b>경로</b> 패턴","Edit = 고유 문자열 부분 수정","Edit이 고유 매칭 실패 → Read + Write","Grep으로 진입점 → Read로 흐름 추적"],["처음에 모든 파일을 Read","파일 이름 찾기에 Grep, 함수 호출처 찾기에 Glob","wrapper의 export 이름을 확인하지 않고 한 이름만 검색"]]]},
+{n:"D3",t:"Claude Code Configuration & Workflows",w:"20%",r:"어디에 둘 것인가: 팀 공유는 저장소, 개인은 ~/. 항상 필요하면 CLAUDE.md, 조건부면 rules, 필요할 때면 skill.",k:[
+["3.1","CLAUDE.md 계층","누구에게 적용되나?",["user <code>~/.claude/CLAUDE.md</code> / project / directory","user 설정은 팀에 공유되지 않는다","<code>@import</code>와 <code>.claude/rules/</code>로 모듈화","<code>/memory</code>로 로드된 파일 확인"],["팀 규칙을 user-level에 두기(신입이 못 받음)","모든 것을 담은 거대한 CLAUDE.md 하나"]],
+["3.2","Slash command와 skill","어디에, 어떤 격리로?",["팀 command <code>.claude/commands/</code>, 개인 <code>~/.claude/commands/</code>","<code>context: fork</code> 장황한 출력 격리","<code>allowed-tools</code> tool 제한, <code>argument-hint</code> 인자 안내","개인 변형 skill은 다른 이름으로"],["항상 적용할 표준을 skill로 만들기","특정 작업 절차를 CLAUDE.md에 상주","팀 skill을 개인 취향대로 직접 수정"]],
+["3.3","Path-specific rules","파일이 흩어져 있나?",["<code>.claude/rules/</code> frontmatter <code>paths</code> glob","맞는 파일을 다룰 때만 로드(토큰 절약)","<code>**/*.test.tsx</code>처럼 위치와 무관하게 적용"],["흩어진 테스트 파일 규칙을 폴더별 CLAUDE.md로 복사","루트 CLAUDE.md에 두고 모델이 골라 적용하길 기대"]],
+["3.4","Plan mode vs 직접 실행","범위와 선택지가 큰가?",["대규모·다중 파일·구조 결정·여러 접근 → plan mode","명확한 작은 수정 → 직접 실행","장황한 탐색은 Explore subagent","계획은 plan mode, 구현은 직접 실행으로 조합"],["45개 파일 migration을 바로 실행","복잡해지면 그때 plan mode로 바꾸기","stack trace가 분명한 한 줄 수정에 plan mode"]],
+["3.5","반복 개선","어떻게 전달해야 알아듣나?",["해석이 흔들리면 입출력 예시 2~3개","테스트 먼저, 실패 결과를 공유","낯선 영역은 interview pattern(Claude가 먼저 질문)","서로 얽힌 문제는 한 번에, 독립 문제는 순서대로"],["같은 설명을 말만 바꿔 반복","\"edge case도 잘 처리해\"처럼 사례 없는 요청","얽힌 문제를 하나씩 따로 고치기"]],
+["3.6","CI/CD","사람 없이 도는가?",["<code>-p</code>(<code>--print</code>) 비대화 실행","<code>--output-format json</code> + <code>--json-schema</code>","CLAUDE.md로 테스트 표준·fixture 제공","재리뷰 땐 이전 지적을 주고 새것·미해결만","리뷰는 코드를 만든 세션과 분리"],["<code>-p</code> 없이 실행해 입력 대기로 멈춤","기존 테스트를 안 보여줘 중복 테스트 생성","같은 세션이 자기 코드를 리뷰"]]]},
+{n:"D4",t:"Prompt Engineering & Structured Output",w:"20%",r:"모호한 지시는 명시 기준으로, 흔들리는 판단은 예시로, 형식은 schema로, 의미는 코드 검증으로.",k:[
+["4.1","명시적 기준","무엇을 보고하고 무엇을 빼나?",["보고할 범주와 제외할 범주를 구체적으로","심각도 수준마다 코드 예시","오탐 많은 범주는 잠시 끄고 개선(신뢰 회복)"],["\"보수적으로\", \"확신할 때만\"","confidence 점수로 거르기","오탐이 많은 범주를 그대로 둬 전체 신뢰 하락"]],
+["4.2","Few-shot","애매한 경우를 보여줬나?",["애매한 사례 2~4개 + 왜 그렇게 골랐는지","원하는 출력 형식(위치·문제·심각도·수정안) 시연","괜찮은 패턴과 진짜 문제를 함께","다양한 문서 구조 예시 → null 누락 감소"],["쉬운 정상 사례만 나열","지시문만 계속 길게 늘리기","예시가 나열한 패턴만 잡는다고 보고 모든 경우를 예시로"]],
+["4.3","tool use + JSON schema","형식인가, 의미인가?",["schema tool use = 문법 오류 제거(의미 오류는 남음)","문서 유형 모름 → <code>any</code>, 특정 추출 먼저 → forced","원문에 없을 수 있으면 optional/nullable","<code>\"unclear\"</code>, <code>\"other\"</code>+detail enum","형식 정규화 규칙은 prompt에 함께"],["모두 required → 값을 지어냄","schema면 합계도 맞다고 믿기","\"JSON으로만 답해\"라는 prompt에 의존"]],
+["4.4","Validation·retry","다시 하면 고쳐지나?",["원문 + 실패한 결과 + 구체적 에러를 함께 재요청","형식·구조 오류는 재시도 효과 있음","<code>calculated_total</code> vs <code>stated_total</code>, <code>conflict_detected</code>","<code>detected_pattern</code>으로 기각 패턴 분석"],["원문에 없는 정보를 반복 재시도","\"다시 해\"만 보내기"]],
+["4.5","Batch API","누가 기다리고 있나?",["50% 절감, 최대 24시간, 지연 SLA 없음","밤샘·주간 작업에 적합","SLA 30시간 → 4시간 간격 제출","<code>custom_id</code>로 실패분만 재제출","대량 처리 전 sample로 prompt 다듬기"],["pre-merge 같은 차단 작업에 batch","요청 하나 안에서 multi-turn tool 호출 기대","실패 시 전체 재제출","\"대개 빨리 끝나니까\" 가정"]],
+["4.6","Multi-instance·multi-pass","새 눈으로 보나?",["추론 이력 없는 독립 instance가 리뷰","파일별 pass + 통합 pass","finding마다 confidence → 검토 라우팅 보정"],["self-review 지시나 extended thinking으로 대체","더 큰 context 모델로 한 번에 리뷰","여러 번 돌려 다수결로만 채택(간헐적 버그 누락)"]]]},
+{n:"D5",t:"Context Management & Reliability",w:"15%",r:"숫자·출처·실패는 요약에서 사라지지 않게 구조화해서 따로 보존한다.",k:[
+["5.1","긴 대화의 context","요약하면 무엇이 사라지나?",["금액·날짜·주문번호는 <code>case facts</code> 블록에 매번 포함","tool 출력은 필요한 필드만 남김","핵심 요약은 맨 앞 + 섹션 제목","API에는 전체 대화 이력을 전달"],["숫자·날짜까지 점진 요약","40개 필드 결과를 그대로 누적","중요한 내용을 긴 입력 중간에 묻기","context window만 키워 해결"]],
+["5.2","Escalation","언제 사람에게?",["고객이 사람을 요청하면 즉시","정책 공백·예외, 진전 불가","불만이어도 해결 가능하면 공감+해결, 재요청 시 이관","여러 고객 매칭 → 추가 식별 정보 요청","기준 + few-shot을 system prompt에"],["감정 분석 점수로 escalation","모델의 자기 confidence로 판단","사람 요청에도 먼저 조사부터","그럴듯한 고객을 골라 진행"]],
+["5.3","에러 전파","coordinator가 무엇을 알아야 하나?",["실패 유형, 시도한 것, 부분 결과, 대안","일시 오류는 subagent가 먼저 복구","종합 결과에 coverage(근거 충분/공백) 표시"],["\"search unavailable\" 같은 뭉뚱그린 상태","에러를 빈 성공으로 숨기기","하나 실패했다고 전체 중단"]],
+["5.4","대형 코드베이스","발견을 어디에 남기나?",["scratchpad 파일에 핵심 발견 기록","세부 조사는 subagent, 본체는 조율","단계 요약을 다음 subagent에 주입","crash 대비 manifest, 길어지면 <code>/compact</code>"],["긴 세션의 기억만 믿기(\"일반적으로는…\" 답변)","모든 탐색 출력을 main context에","중단 후 처음부터 다시"]],
+["5.5","사람 검토·보정","평균이 가리는 것은?",["문서 유형·필드별 정확도 확인","고신뢰 결과도 stratified random sampling","field별 confidence를 labeled set으로 보정","낮은 신뢰·모순 원문부터 검토"],["전체 97%만 보고 자동화","보정 안 한 confidence 임계값","고신뢰 결과는 검토에서 완전히 제외"]],
+["5.6","Provenance","이 주장은 어디서 왔나?",["claim-source mapping을 종합 끝까지 보존","상충 수치는 둘 다 출처와 함께 표시","발행·수집 날짜 필수(시점 차이 ≠ 모순)","확립된 것/논쟁 중인 것 구분","재무=표, 뉴스=문장, 기술=목록"],["요약하며 출처 분리","상충 값 중 하나를 조용히 선택·평균","모든 내용을 같은 형식으로 통일"]]]}
+];
+const $=s=>document.querySelector(s);
+const tabs=$("#tabs"),map=$("#map");
+D.forEach((d,i)=>{const b=document.createElement("button");b.textContent=d.n+" · "+d.w;b.onclick=()=>{location.hash=d.n.toLowerCase();show(i)};tabs.appendChild(b)});
+function show(i){
+  const d=D[i];
+  [...tabs.children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+  const li=a=>"<ul>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+  map.innerHTML=`<div class="root">${d.n} ${d.t} (${d.w})</div><div class="rule">한 문장: ${d.r}</div><div class="tree">`+
+    d.k.map(k=>`<details class="task" open><summary><b>${k[0]}</b>${k[1]}<small>${k[2]}</small></summary><div class="leaves"><div class="leaf ok"><h4>✓ 기억할 것</h4>${li(k[3])}</div><div class="leaf no"><h4>✗ Anti-pattern</h4>${li(k[4])}</div></div></details>`).join("")+"</div>";
+}
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{
+  document.body.classList.remove("onlyok","onlyno");
+  if(b.dataset.f)document.body.classList.add(b.dataset.f);
+  document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+});
+$("#hide").onclick=e=>{const on=document.body.classList.toggle("hide");e.target.setAttribute("aria-pressed",on);document.querySelectorAll("li.show").forEach(x=>x.classList.remove("show"))};
+map.addEventListener("click",e=>{const l=e.target.closest("li");if(l&&document.body.classList.contains("hide"))l.classList.toggle("show")});
+$("#fold").onclick=()=>{const a=[...document.querySelectorAll(".task")],o=!a.some(x=>x.open);a.forEach(x=>x.open=o)};
+const fromHash=()=>show(Math.max(0,D.findIndex(d=>"#"+d.n.toLowerCase()===location.hash)));
+addEventListener("hashchange",fromHash);fromHash();
+</script>
+</body>
+</html>

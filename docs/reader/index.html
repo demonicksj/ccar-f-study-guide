@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCAR-F English Study Reader</title>
+<meta name="claude:search" content="A plain-English reader for the Claude Certified Architect Foundations exam, arranged by the five exam domains. Each topic explains the idea, shows the common wrong answer, and gives a one-line exam cue. Meant to be read straight through on a phone. Study notes, summary, cheat sheet.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1f1e1b;--sub:#6b675e;--line:#e3dfd4;--accent:#b4552d;--no:#a3362a;--cue:#fbf0d8}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1a18;--card:#262522;--ink:#eeebe3;--sub:#a29d92;--line:#3a3833;--accent:#e08a60;--no:#ef8d80;--cue:#3a321e}}
+:root[data-theme="dark"]{--bg:#1b1a18;--card:#262522;--ink:#eeebe3;--sub:#a29d92;--line:#3a3833;--accent:#e08a60;--no:#ef8d80;--cue:#3a321e}
+:root[data-theme="light"]{--bg:#f7f6f2;--card:#fff;--ink:#1f1e1b;--sub:#6b675e;--line:#e3dfd4;--accent:#b4552d;--no:#a3362a;--cue:#fbf0d8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Georgia,"Times New Roman",serif}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;font:14px system-ui,sans-serif}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:5px 11px;white-space:nowrap;background:var(--card)}
+main{max-width:680px;margin:0 auto;padding:16px 16px 60px}
+h1{font-size:24px;line-height:1.3}
+h2{font-size:21px;margin:44px 0 4px;border-bottom:3px solid var(--accent);padding-bottom:6px}
+h3{font-size:18px;margin:28px 0 6px}
+h3 small,.src{font:12px system-ui,sans-serif;color:var(--sub);font-weight:400}
+p{margin:8px 0}
+ul{padding-left:20px;margin:8px 0}
+code{font:0.85em Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 3px;overflow-wrap:anywhere}
+.no{color:var(--no)}
+.cue{background:var(--cue);border-radius:8px;padding:8px 12px;font:15px/1.5 system-ui,sans-serif}
+.rule{font-style:italic;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font:15px/1.45 system-ui,sans-serif}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;background:var(--card)}
+
+pre{font:13px/1.5 Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-x:auto;margin:8px 0 0}
+.ex{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:12px 0}
+.dg{margin:14px 0;padding:10px;border:1px dashed var(--line);border-radius:10px;font:14px/1.4 system-ui,sans-serif;text-align:center}
+.dg figcaption{color:var(--sub);font-size:12px;margin-bottom:8px}
+.bx{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.bx.main{border-color:var(--accent);border-width:2px}
+.ar{color:var(--accent);line-height:1.5}
+.rw{display:flex;gap:6px}.rw .bx{flex:1;min-width:0;overflow-wrap:anywhere}
+.dg code{border:0;padding:0;background:none}
+.nt{color:var(--sub);margin:8px 0 0}
+.ap{margin:12px 0}.ap th,.ap td{width:50%}
+details{margin:8px 0;font:14px system-ui,sans-serif}
+summary{cursor:pointer;color:var(--accent);padding:6px 0}
+#openall{font:14px system-ui,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<nav><a href="#start">Start</a><a href="#pick">Which?</a><a href="#d1">D1 27%</a><a href="#d2">D2 18%</a><a href="#d3">D3 20%</a><a href="#d4">D4 20%</a><a href="#d5">D5 15%</a><a href="#last">Last page</a></nav>
+<main>
+
+<section id="start">
+<h1>CCAR-F English Study Reader</h1>
+<p>Read this from top to bottom. Each topic explains the idea. Many also show a <span class="no">wrong answer</span> you may see, or an exam cue in a colored box.</p>
+<p class="src">Written in my own words. Sources: [Guide] = the official Exam Guide v1.0, [API] = Building with the Claude API, [CC] = Claude Code in Action, [Assoc] = Associate courses 1, 3 and 7 (about claude.ai use, so treat them as supporting ideas). Some API and MCP lessons would not load, and lesson videos were not watched.</p>
+<p><button id="openall">Open all Problem → Response tables</button></p>
+<h3>Five habits that answer many questions</h3>
+<ul>
+<li>If a rule <b>must never</b> be broken, use code (a hook or a gate), not a prompt.</li>
+<li>Choose the <b>simplest</b> design that solves the stated problem.</li>
+<li>Fix the <b>root cause</b>. A bigger model or a longer prompt is rarely it.</li>
+<li>Never hide uncertainty or failure. Say what is missing and where each fact came from.</li>
+<li>A reviewer should not share the author's context.</li>
+</ul>
+</section>
+
+<section id="pick">
+<h2>Which technique when?</h2>
+<p>Look at the <b>problem</b>, not the tool names.</p>
+<figure class="dg"><figcaption>Prompting and output: ask in this order</figcaption>
+<div class="bx main">What exactly is wrong?</div><div class="ar">↓</div>
+<div class="bx"><b>It reports the wrong things</b> (too many, too few)<br>→ Explicit criteria</div><div class="ar">↓ no</div>
+<div class="bx"><b>It understands, but judges or formats unevenly</b><br>→ Few-shot examples</div><div class="ar">↓ no</div>
+<div class="bx"><b>Your code must parse the output</b><br>→ Tool use + JSON schema (structured output)</div><div class="ar">↓ parses fine</div>
+<div class="bx"><b>Shape is right, values are wrong</b><br>→ Semantic validation + retry with the error</div><div class="ar">↓ still wrong</div>
+<div class="bx"><b>The information is not in the source</b><br>→ null, or a person. Retrying will not help</div>
+</figure>
+
+<h3>The four that get mixed up</h3>
+<table>
+<tr><th></th><th>Use when</th><th>Clue words</th><th>Cannot do</th></tr>
+<tr><td><b>Explicit criteria</b></td><td>The task boundary is unclear</td><td>false positives, "conservative"</td><td>Guarantee a format</td></tr>
+<tr><td><b>Few-shot</b></td><td>Words alone give uneven results</td><td>inconsistent, ambiguous, edge cases, varied layouts</td><td>Guarantee anything</td></tr>
+<tr><td><b>Structured output</b></td><td>A program reads the result</td><td>JSON errors, parsing fails, downstream system</td><td>Make values correct</td></tr>
+<tr><td><b>Validation + retry</b></td><td>The result can be checked</td><td>totals do not match, invalid date</td><td>Find missing information</td></tr>
+</table>
+<div class="ex"><b>One invoice, four problems.</b>
+<br>1. It extracts shipping notes you did not want → <b>criteria</b>.
+<br>2. It reads "about two dozen" differently each time → <b>few-shot</b>.
+<br>3. It sometimes adds text around the JSON → <b>tool use + schema</b>.
+<br>4. Valid JSON, but the lines do not add up to the total → <b>validation + retry</b>.</div>
+<p class="cue">"Format is inconsistent": if a <b>program</b> must parse it, choose the schema. If the <b>style or judgment</b> varies, choose examples.</p>
+
+<h3>Other pairs</h3>
+<table>
+<tr><th>Choose between</th><th>First one when</th><th>Second one when</th></tr>
+<tr><td>Hook / prompt instruction</td><td>It must happen every time</td><td>It is a preference</td></tr>
+<tr><td>Prompt chaining / dynamic decomposition</td><td>Steps are known</td><td>Steps depend on findings</td></tr>
+<tr><td>Single call / agents</td><td>Fixed, predictable task</td><td>Open-ended task</td></tr>
+<tr><td>CLAUDE.md / path rule / skill</td><td>CLAUDE.md: always</td><td>Rule: certain files. Skill: certain tasks</td></tr>
+<tr><td>Plan mode / direct</td><td>Large or several approaches</td><td>Small and clear</td></tr>
+<tr><td>MCP tool / resource</td><td>Perform an action</td><td>Read data or a catalog</td></tr>
+<tr><td><code>auto</code> / <code>any</code> / named tool</td><td><code>auto</code>: text is fine</td><td><code>any</code>: some tool. Named: that tool</td></tr>
+<tr><td>Batch / synchronous</td><td>Nobody is waiting</td><td>Someone is waiting</td></tr>
+<tr><td><code>/compact</code> / new session</td><td>Same task, context filling up</td><td>Stale or degraded session</td></tr>
+</table>
+</section>
+
+<section id="d1">
+<h2>D1. Agentic Architecture and Orchestration (27%)</h2>
+
+<h3>1.1 The agent loop <small>[API] [Guide]</small></h3>
+<p>Claude cannot run your tools. It asks for one, your code runs it, and you send the result back. Look at <code>stop_reason</code>: if it is <code>tool_use</code>, run the tool and continue. If it is <code>end_turn</code>, stop.</p>
+<p>Keep the whole assistant message, including the tool use block, in the history. Each <code>tool_result</code> goes in a user message and must carry the matching <code>tool_use_id</code>. One reply can ask for several tools.</p>
+<p class="no">Wrong: reading the text for "done", or using a maximum number of turns as the normal way to stop.</p>
+
+<div class="ex"><b>Example.</b> A support agent is asked “Where is my order 123?” Your loop looks like this.<pre>while True:
+    r = claude(messages, tools)
+    messages.append({"role": "assistant", "content": r.content})
+    if r.stop_reason != "tool_use":
+        break                      # finished
+    messages.append(run_tools(r))  # tool_result, same tool_use_id</pre></div><figure class="dg"><figcaption>The agent loop</figcaption><div class="bx ">Send messages and tools</div><div class="ar">↓</div><div class="bx ">Read <code>stop_reason</code></div><div class="ar">↓</div><div class="bx "><code>tool_use</code>: run the tool, append the result, send again</div><div class="ar">↓</div><div class="bx "><code>end_turn</code>: stop and answer</div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Stop when the reply says “Done”</td><td>Stop on <code>stop_reason</code></td></tr><tr><td class="no">Use an iteration limit as the normal exit</td><td>Keep the limit only as a safety net</td></tr><tr><td class="no">Drop tool results from the history</td><td>Append them so the next decision can use them</td></tr></table><details><summary>Problem → Response (5)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Loop stops while a tool call is pending</td><td>Continue on <code>stop_reason: tool_use</code></td></tr><tr><td>Unclear when to stop</td><td>Stop on <code>end_turn</code></td></tr><tr><td>Model ignores a tool result</td><td>Append result to history</td></tr><tr><td>Completion judged from text</td><td>Use <code>stop_reason</code>, not text</td></tr><tr><td>Runaway loop</td><td>Iteration cap as backup only</td></tr></table></details>
+<h3>Workflow or agent? <small>[API]</small></h3>
+<p>Use a <b>workflow</b> when you already know the steps. Use an <b>agent</b> when you cannot know them in advance. Workflows are easier to test and more reliable. Agents are flexible but succeed less often and are harder to evaluate.</p>
+<table>
+<tr><th>Pattern</th><th>Use it when</th></tr>
+<tr><td>Chaining</td><td>Steps happen in order, each using the last result</td></tr>
+<tr><td>Parallelization</td><td>Independent checks, then one step combines them</td></tr>
+<tr><td>Routing</td><td>Different kinds of input need different prompts</td></tr>
+<tr><td>Evaluator-optimizer</td><td>One call produces, another grades, repeat until good</td></tr>
+</table>
+<p class="cue">"The steps never vary" means a fixed workflow or a single call, not agents.</p>
+
+<h3>1.2 Coordinator and subagents <small>[Guide]</small></h3>
+<p>This is a hub-and-spoke design. The coordinator splits the work, chooses only the subagents it needs, collects results, finds gaps, and delegates again if something is missing. All messages and errors pass through it.</p>
+<p>If the final report misses a whole part of a broad topic, look first at how the coordinator <b>decomposed</b> the task. It was probably too narrow.</p>
+<p class="no">Wrong: always running every subagent, or letting subagents talk to each other.</p>
+
+<div class="ex"><b>Example.</b> A report on “AI in creative industries” covers only digital art. Each subagent did its job well. The cause: the coordinator split the topic into digital art, graphic design and photography, and never mentioned music or film.</div><figure class="dg"><figcaption>Hub and spoke</figcaption><div class="bx main">Coordinator: split, delegate, check gaps, combine</div><div class="ar">↓ ↑</div><div class="rw"><div class="bx ">Search subagent</div><div class="bx ">Document subagent</div><div class="bx ">Synthesis subagent</div></div><p class="nt">Subagents never talk to each other. Everything passes through the coordinator.</p></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Always run the full pipeline</td><td>Choose only the subagents the question needs</td></tr><tr><td class="no">Split a broad topic too narrowly</td><td>Cover the whole scope, then look for gaps</td></tr><tr><td class="no">Accept the first synthesis</td><td>Re-delegate until the gaps are filled</td></tr></table><details><summary>Problem → Response (5)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Report covers only part of the topic</td><td>Fix coordinator decomposition</td></tr><tr><td>Subagents duplicate work</td><td>Partition scope by subtopic or source</td></tr><tr><td>Simple query runs the full pipeline</td><td>Dynamic subagent selection</td></tr><tr><td>Gaps in synthesis</td><td>Evaluate, re-delegate, re-synthesize</td></tr><tr><td>Hard to trace errors</td><td>Route everything through coordinator</td></tr></table></details>
+<h3>1.3 Passing context <small>[Guide]</small></h3>
+<p>A subagent knows only what you give it. It does not inherit the coordinator's history. Put earlier findings in its prompt, with sources such as URLs and page numbers. Give it a goal and quality criteria, not a long script.</p>
+<p>The coordinator needs <code>Task</code> in <code>allowedTools</code> to start subagents. To run them in parallel, it makes several Task calls in <b>one</b> response.</p>
+
+<div class="ex"><b>Example.</b> Bad and good prompts for a synthesis subagent.<pre>BAD:  "Summarize what we found."
+
+GOOD: "Goal: compare the two market estimates.
+  Findings:
+  - claim: market is $2B | source: report-A p.4 | date: 2024
+  - claim: market is $2.6B | source: report-B p.9 | date: 2025
+  Keep every claim with its source."</pre></div><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Expect the subagent to know the history</td><td>Put the findings in its prompt</td></tr><tr><td class="no">Spawn one subagent per turn and call it parallel</td><td>Put several Task calls in one response</td></tr><tr><td class="no">Give a long step-by-step script</td><td>Give the goal and quality criteria</td></tr></table><details><summary>Problem → Response (5)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Subagent does not know earlier findings</td><td>Pass findings in its prompt</td></tr><tr><td>Citations lost between agents</td><td>Structured content + metadata</td></tr><tr><td>Coordinator cannot spawn subagents</td><td>Add <code>Task</code> to <code>allowedTools</code></td></tr><tr><td>Parallel work runs sequentially</td><td>Multiple <code>Task</code> calls in one response</td></tr><tr><td>Subagent cannot adapt</td><td>Give goals and quality criteria</td></tr></table></details>
+<h3>1.4 Enforcement and handoff <small>[Guide]</small></h3>
+<p>"Verify identity before a refund" must be a <b>programmatic gate</b> that blocks the refund tool. An instruction in the prompt will sometimes fail. When you hand a case to a person, send a structured summary: customer ID, root cause, amount, and recommended action. The person cannot see the chat.</p>
+<p class="no">Wrong: stronger wording in the system prompt, or few-shot examples, to guarantee an order.</p>
+
+<div class="ex"><b>Example.</b> In 12% of cases the agent refunds without checking identity. A stronger prompt is not enough. Code must refuse <code>process_refund</code> until <code>get_customer</code> has returned a verified ID.</div><figure class="dg"><figcaption>A programmatic gate</figcaption><div class="bx ">Agent asks for <code>process_refund</code></div><div class="ar">↓</div><div class="bx ">Gate: is there a verified customer ID?</div><div class="ar">↓</div><div class="bx ">No: block and say why. Yes: run the refund</div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Write “you MUST verify first” in the prompt</td><td>Block the call in code</td></tr><tr><td class="no">Guarantee order with few-shot examples</td><td>Use a prerequisite gate</td></tr><tr><td class="no">Hand off with no summary</td><td>Send customer ID, cause, amount, recommended action</td></tr></table><details><summary>Problem → Response (4)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>A required order is sometimes skipped</td><td>Programmatic prerequisite gate</td></tr><tr><td>Refund before identity check</td><td>Block <code>process_refund</code> until verified</td></tr><tr><td>Customer raises several issues at once</td><td>Split, investigate in parallel, one answer</td></tr><tr><td>Human cannot see the transcript</td><td>Structured handoff summary</td></tr></table></details>
+<h3>1.5 Hooks <small>[CC] [Guide]</small></h3>
+<p>A hook is code that runs at a fixed point in the loop, so the model cannot skip it.</p>
+<table>
+<tr><th>Hook</th><th>Purpose</th></tr>
+<tr><td><code>PreToolUse</code></td><td>Block or change a call before it happens</td></tr>
+<tr><td><code>PostToolUse</code></td><td>Clean up or check the result; the tool already ran</td></tr>
+<tr><td><code>Stop</code></td><td>Keep Claude working until a check passes</td></tr>
+</table>
+<p><b>Exit codes.</b> When a hook script ends, it leaves a number. Claude Code reads it to decide what to do.</p>
+<table>
+<tr><th>Exit code</th><th>Meaning</th><th>Result</th></tr>
+<tr><td><code>0</code></td><td>All fine</td><td>Continue</td></tr>
+<tr><td><code>2</code></td><td>Block this</td><td>Blocked; the error message (stderr) goes to Claude</td></tr>
+<tr><td><code>1</code> and others</td><td>The script had a problem</td><td><b>Continues anyway</b></td></tr>
+</table>
+<p>This script runs before a command and stops a direct push to main:</p>
+<pre>#!/bin/bash
+if jq -r '.tool_input.command' | grep -q "push origin main"; then
+  echo "No direct push to main. Open a pull request." &gt;&amp;2
+  exit 2    # block
+fi
+exit 0      # allow</pre>
+<p class="no">Trap: in most programs <code>exit 1</code> means "failed", so it looks like it blocks. It does not. The push still happens.</p>
+<p>Blocking works only <b>before</b> the action. <code>PostToolUse</code> runs after the tool, so <code>exit 2</code> cannot undo it; it only tells Claude.</p>
+<p class="cue">"Before the model sees it" means PostToolUse normalization. "Must not happen" means blocking before the call.</p>
+
+<div class="ex"><b>Example.</b> Refunds above $500 need a person. A <code>PreToolUse</code> hook denies the call and tells Claude what to do instead.<pre>{"hookSpecificOutput": {
+  "hookEventName": "PreToolUse",
+  "permissionDecision": "deny",
+  "permissionDecisionReason":
+    "Over $500. Use escalate_to_human."}}</pre></div><figure class="dg"><figcaption>Where hooks run</figcaption><div class="bx ">Claude requests a tool</div><div class="ar">↓</div><div class="bx "><code>PreToolUse</code> hook: allow, deny, ask, or rewrite</div><div class="ar">↓</div><div class="bx ">Tool runs</div><div class="ar">↓</div><div class="bx "><code>PostToolUse</code> hook: clean the result</div><div class="ar">↓</div><div class="bx ">Claude reads the result</div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Rely on the prompt for a money rule</td><td>Use a hook</td></tr><tr><td class="no">Try to block with <code>PostToolUse</code></td><td>Block with <code>PreToolUse</code>; afterwards it is too late</td></tr><tr><td class="no">Let the model convert mixed date formats</td><td>Normalize them in <code>PostToolUse</code></td></tr></table><details><summary>Problem → Response (4)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Mixed date and status formats</td><td><code>PostToolUse</code> normalization</td></tr><tr><td>Over-limit refund attempted</td><td>Tool call interception + escalate</td></tr><tr><td>Rule must never be broken</td><td>Hook (deterministic)</td></tr><tr><td>Soft style preference</td><td>Prompt instruction</td></tr></table></details>
+<h3>1.6 Breaking down tasks <small>[API] [Guide]</small></h3>
+<p>Predictable work: a fixed prompt chain. Open investigation: change the plan as you discover things. A review of many files: one pass per file, then a separate pass for how the files interact.</p>
+<p class="no">Wrong: reviewing everything in one pass. Attention gets spread too thin, and depth becomes uneven.</p>
+
+<div class="ex"><b>Example.</b> A pull request changes 14 files. Review each file alone, then run one more pass that only checks how data moves between files.</div><figure class="dg"><figcaption>Multi-pass review</figcaption><div class="bx ">Pass 1: file A, file B, file C … one at a time</div><div class="ar">↓</div><div class="bx ">Pass 2: cross-file integration</div><div class="ar">↓</div><div class="bx ">Merged findings</div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Review many files in one pass</td><td>Per-file passes plus an integration pass</td></tr><tr><td class="no">Fixed pipeline for an open investigation</td><td>Re-plan as you discover things</td></tr><tr><td class="no">Start editing before understanding the structure</td><td>Map the code first, then prioritize</td></tr></table><details><summary>Problem → Response (4)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Predictable multi-step review</td><td>Prompt chaining</td></tr><tr><td>Open-ended investigation</td><td>Dynamic decomposition</td></tr><tr><td>Shallow review of many files</td><td>Per-file pass + integration pass</td></tr><tr><td>Vague large task</td><td>Map, prioritize, adapt</td></tr></table></details>
+<h3>1.7 Resume, fork, or start again <small>[Guide]</small></h3>
+<ul>
+<li>Old context still true: <code>--resume</code>, and tell Claude which files changed.</li>
+<li>Compare two directions from the same point: fork the session.</li>
+<li>Old tool results are stale: new session with a structured summary.</li>
+</ul>
+<div class="ex"><b>Example.</b> Yesterday you analyzed a module. Today three files were rewritten. Resuming with old tool results misleads Claude. Start a new session with a short summary of yesterday's conclusions.</div><figure class="dg"><figcaption>Which session?</figcaption><div class="bx main">Is the old context still true?</div><div class="ar">↓</div><div class="rw"><div class="bx"><b>Mostly</b><br><code>--resume</code>, and name the changed files</div><div class="bx"><b>Compare two ideas</b><br>fork the session</div><div class="bx"><b>Stale</b><br>new session + summary</div></div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Resume with stale tool results</td><td>New session with a structured summary</td></tr><tr><td class="no">Re-explore everything for a few changed files</td><td>Resume and name the changed files</td></tr><tr><td class="no">Try two designs in one session</td><td>Fork from a shared starting point</td></tr></table><details><summary>Problem → Response (4)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Continue yesterday's investigation</td><td><code>--resume &lt;session-name&gt;</code></td></tr><tr><td>Compare two approaches</td><td><code>fork_session</code></td></tr><tr><td>Tool results are stale</td><td>New session + structured summary</td></tr><tr><td>A few files changed</td><td>Resume and name the changed files</td></tr></table></details>
+</section>
+
+<section id="d2">
+<h2>D2. Tool Design and MCP (18%)</h2>
+
+<h3>2.1 Tool descriptions <small>[API] [Guide]</small></h3>
+<p>The model chooses a tool mainly by reading its <b>description</b>. A tool has a name, a description, and an input schema. A good description says what the tool does, when to use it, what it returns, and what each argument means. Three or four sentences is a good start. Add input examples, edge cases, and how it differs from similar tools.</p>
+<p>If two tools are confused, rename or rewrite them. Split a general tool into specific ones. Also check whether a keyword in the system prompt is pulling the model the wrong way.</p>
+<p class="no">Wrong: adding a routing classifier or few-shot examples first, when the descriptions are one line long.</p>
+
+<div class="ex"><b>Example.</b> The agent calls <code>get_customer</code> when the user asks about an order. Fix the descriptions first.<pre>BEFORE: "Retrieves order information"
+
+AFTER:  "Look up one order by order number
+(e.g. ORD-12345). Returns status and items.
+Use for questions about a purchase.
+For account details use get_customer."</pre></div><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">One-line descriptions</td><td>Say inputs, examples, edge cases, boundaries</td></tr><tr><td class="no">Two tools with near-identical descriptions</td><td>Rename and rewrite them</td></tr><tr><td class="no">Build a routing classifier first</td><td>Improve the descriptions first</td></tr></table><details><summary>Problem → Response (4)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Wrong tool among similar ones</td><td>Improve descriptions first</td></tr><tr><td>Two tools overlap</td><td>Rename and rewrite</td></tr><tr><td>One generic tool does too much</td><td>Split by purpose</td></tr><tr><td>System prompt keyword skews selection</td><td>Review the system prompt</td></tr></table></details>
+<h3>2.2 Error responses <small>[API] [Guide]</small></h3>
+<p>Always return a result for every tool call, even when it fails, and mark it (<code>is_error</code>, or <code>isError</code> in MCP). Say the error category, whether a retry can help, and a readable explanation.</p>
+<table>
+<tr><th>Category</th><th>Retry?</th></tr>
+<tr><td>Transient (timeout, service down)</td><td>Yes</td></tr>
+<tr><td>Validation (bad input)</td><td>After fixing the input</td></tr>
+<tr><td>Business rule</td><td>No; explain it to the customer</td></tr>
+<tr><td>Permission</td><td>No; escalate or get access</td></tr>
+</table>
+<p class="cue">"No results found" is a success. "Could not reach the database" is a failure. Never mix them.</p>
+
+<div class="ex"><b>Example.</b> A refund is over the policy limit. Return an error the agent can act on.<pre>{"isError": true,
+ "errorCategory": "business",
+ "isRetryable": false,
+ "message": "Refund exceeds the $500 limit.
+             Offer escalation to the customer."}</pre></div><figure class="dg"><figcaption>What should the agent do?</figcaption><div class="bx main">Tool failed. Which kind?</div><div class="ar">↓</div><div class="rw"><div class="bx"><b>Transient</b><br>retry</div><div class="bx"><b>Validation</b><br>fix input, retry</div><div class="bx"><b>Business / permission</b><br>do not retry; explain or escalate</div></div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Return “Operation failed” for everything</td><td>Category, retry flag, explanation</td></tr><tr><td class="no">Return <code>[]</code> on a timeout</td><td>Report an access failure; empty means no match</td></tr><tr><td class="no">Retry a business rule violation</td><td>Explain the policy or escalate</td></tr></table><details><summary>Problem → Response (5)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Generic "Operation failed"</td><td><code>isError</code> + <code>errorCategory</code> + <code>isRetryable</code></td></tr><tr><td>Timeout</td><td>Retryable: retry locally</td></tr><tr><td>Invalid input</td><td>Fix input, then retry</td></tr><tr><td>Business rule violation</td><td>No retry + customer-friendly reason</td></tr><tr><td>No matching records</td><td>Successful empty result</td></tr></table></details>
+<h3>2.3 Giving out tools and tool_choice <small>[Guide]</small></h3>
+<p>Give each agent only the tools its role needs, about four or five. Too many tools make selection worse. If one agent often needs a small cross-role action, give it a narrow tool such as <code>verify_fact</code>, not full web access.</p>
+<table>
+<tr><th><code>tool_choice</code></th><th>Effect</th></tr>
+<tr><td><code>auto</code></td><td>May answer in text</td></tr>
+<tr><td><code>any</code></td><td>Must call some tool</td></tr>
+<tr><td>named tool</td><td>Must call that tool</td></tr>
+</table>
+
+<div class="ex"><b>Example.</b> A synthesis agent often needs to check a date. Give it <code>verify_fact</code>, not the whole web search toolset. Complex checks still go through the coordinator.</div><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">One agent with 18 tools</td><td>About 4–5 tools for its role</td></tr><tr><td class="no">Full web access for the synthesis agent</td><td>One narrow tool for the common need</td></tr><tr><td class="no"><code>auto</code> when a tool call is required</td><td><code>any</code> or a named tool</td></tr></table><details><summary>Problem → Response (5)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Too many tools</td><td>4–5 role-specific tools</td></tr><tr><td>Agent uses tools outside its role</td><td>Restrict tool access</td></tr><tr><td>Frequent small cross-role need</td><td>Narrow tool such as <code>verify_fact</code></td></tr><tr><td>Text returned instead of tool call</td><td><code>tool_choice: "any"</code></td></tr><tr><td>A specific tool must run first</td><td>Forced tool selection</td></tr></table></details>
+<h3>2.4 MCP servers <small>[API] [CC] [Guide]</small></h3>
+<p>MCP has three main parts. A <b>tool</b> performs an action. A <b>resource</b> exposes data to read, at a fixed address or a template such as <code>docs://documents/{id}</code>. A <b>prompt</b> is a ready-made template offered by the server. With the Python SDK, decorators and type hints create the schema, and the MCP Inspector lets you test the server.</p>
+<p>Team server: <code>.mcp.json</code> in the project. Personal or experimental: <code>~/.claude.json</code>. Put secrets in environment variables such as <code>${GITHUB_TOKEN}</code>. For common services like Jira, use an existing server.</p>
+<p class="cue">"Many calls just to find out what exists" means expose a resource (a catalog).</p>
+
+<div class="ex"><b>Example.</b> A shared <code>.mcp.json</code> in the repository. The token stays out of git.<pre>{"mcpServers": {
+  "github": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-github"],
+    "env": {"GITHUB_TOKEN": "${GITHUB_TOKEN}"}
+}}}</pre></div><figure class="dg"><figcaption>Where does the server go?</figcaption><div class="bx main">Who needs it?</div><div class="ar">↓</div><div class="rw"><div class="bx"><b>The team</b><br><code>.mcp.json</code> in the project</div><div class="bx"><b>Only me</b><br><code>~/.claude.json</code></div></div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Commit a token in <code>.mcp.json</code></td><td>Use <code>${ENV_VAR}</code> expansion</td></tr><tr><td class="no">Put a team server in personal config</td><td>Put it in project <code>.mcp.json</code></td></tr><tr><td class="no">Write your own Jira integration</td><td>Use an existing community server</td></tr></table><details><summary>Problem → Response (6)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Team needs a shared server</td><td>Project <code>.mcp.json</code></td></tr><tr><td>Personal experimental server</td><td><code>~/.claude.json</code></td></tr><tr><td>Secret token</td><td><code>${ENV_VAR}</code> expansion</td></tr><tr><td>Many exploratory calls</td><td>Expose MCP resources</td></tr><tr><td>Agent prefers Grep over MCP tool</td><td>Richer MCP tool description</td></tr><tr><td>Standard integration (Jira)</td><td>Use a community server</td></tr></table></details>
+<h3>2.5 Built-in tools <small>[Guide] [API]</small></h3>
+<ul>
+<li><b>Grep</b> searches file <b>contents</b>. <b>Glob</b> matches file <b>paths</b>.</li>
+<li><b>Edit</b> replaces a unique piece of text. If the text is not unique, give more context, or Read and Write.</li>
+<li>Read a file before changing it. Explore step by step: Grep for an entry point, then Read and follow it.</li>
+<li>After an action, check what really happened. An agent cannot judge a result it has not observed.</li>
+<li>Do not let the model produce important figures from memory; compute them in code. [Assoc]</li>
+</ul>
+<div class="ex"><b>Example.</b> “Find every caller of <code>calculateTax</code>.” Use Grep for the name. “Find all test files.” Use Glob with <code>**/*.test.tsx</code>.</div><figure class="dg"><figcaption>Exploring a codebase</figcaption><div class="bx ">Grep: find the entry point</div><div class="ar">↓</div><div class="bx ">Read: follow imports and calls</div><div class="ar">↓</div><div class="bx ">Edit: change a unique piece of text</div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Read every file first</td><td>Grep, then Read what matters</td></tr><tr><td class="no">Glob to find function callers</td><td>Grep searches contents; Glob matches paths</td></tr><tr><td class="no">Search only one name of a wrapped function</td><td>Check the wrapper's export names too</td></tr></table><details><summary>Problem → Response (5)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Search file contents</td><td><code>Grep</code></td></tr><tr><td>Find files by name pattern</td><td><code>Glob</code></td></tr><tr><td>Targeted change</td><td><code>Edit</code></td></tr><tr><td><code>Edit</code> match is not unique</td><td><code>Read</code> + <code>Write</code></td></tr><tr><td>Understand an unfamiliar codebase</td><td><code>Grep</code> entry points, then <code>Read</code></td></tr></table></details>
+</section>
+
+<section id="d3">
+<h2>D3. Claude Code Configuration and Workflows (20%)</h2>
+
+<h3>3.1 CLAUDE.md <small>[CC] [Guide]</small></h3>
+<p>There are levels: organization policy, user (<code>~/.claude/CLAUDE.md</code>), project (shared through version control), and local (<code>CLAUDE.local.md</code>, personal and not committed). They are all added together. User-level rules do not reach teammates.</p>
+<p>CLAUDE.md is <b>guidance</b>, not enforcement. Keep it short and specific: "Put API routes in <code>src/api/handlers</code>" is better than "follow best practices". <code>@import</code> organizes the file but does <b>not</b> save context. <code>/memory</code> shows what was loaded.</p>
+<p class="cue">"A new team member does not get the rules" means they are at user level.</p>
+
+<div class="ex"><b>Example.</b> A new developer's Claude ignores the team's naming rule. The rule is in a senior's <code>~/.claude/CLAUDE.md</code>. Move it to the project's <code>CLAUDE.md</code>.</div><figure class="dg"><figcaption>All levels are added together</figcaption><div class="bx ">Organization policy</div><div class="ar">↓</div><div class="bx ">User: <code>~/.claude/CLAUDE.md</code> (only you)</div><div class="ar">↓</div><div class="bx ">Project: <code>CLAUDE.md</code> (the team, in git)</div><div class="ar">↓</div><div class="bx ">Local: <code>CLAUDE.local.md</code> (only you, this repo)</div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Team rules at user level</td><td>Project level, in version control</td></tr><tr><td class="no">One huge CLAUDE.md</td><td>Short file, plus <code>.claude/rules/</code> and skills</td></tr><tr><td class="no">Hope CLAUDE.md enforces a hard rule</td><td>Use a hook</td></tr></table><details><summary>Problem → Response (5)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Teammate misses the rules</td><td>Move to project <code>CLAUDE.md</code></td></tr><tr><td>Personal preference</td><td><code>~/.claude/CLAUDE.md</code></td></tr><tr><td><code>CLAUDE.md</code> too large</td><td>Split into <code>.claude/rules/</code></td></tr><tr><td>Package-specific standards</td><td><code>@import</code></td></tr><tr><td>Behavior differs between sessions</td><td>Check with <code>/memory</code></td></tr></table></details>
+<h3>3.2 Skills and commands <small>[CC] [Guide]</small></h3>
+<p>A skill is a folder with <code>SKILL.md</code>. Only its description is loaded until it is needed, so it is good for procedures you repeat. Put long details and scripts in side files.</p>
+<ul>
+<li><code>context: fork</code> keeps noisy output out of the main conversation.</li>
+<li><code>allowed-tools</code> limits tools (exam wording). <code>argument-hint</code> shows which argument is expected.</li>
+<li>Team commands go in <code>.claude/commands/</code>; personal ones in <code>~/.claude/commands/</code>.</li>
+</ul>
+<table>
+<tr><th>Need</th><th>Put it in</th></tr>
+<tr><td>Convention that always applies</td><td>CLAUDE.md</td></tr>
+<tr><td>Procedure for one kind of task</td><td>Skill</td></tr>
+<tr><td>Rule that must not be skipped</td><td>Hook</td></tr>
+</table>
+
+<div class="ex"><b>Example.</b> A skill that analyzes code noisily, so it runs in a separate context.<pre>---
+name: analyze-module
+description: Analyze one module's structure
+context: fork
+allowed-tools: Read, Grep, Glob
+argument-hint: "[module path]"
+---
+1. Map the files.  2. Report a short summary.</pre></div><figure class="dg"><figcaption>Where should this instruction live?</figcaption><div class="bx main">When is it needed?</div><div class="ar">↓</div><div class="rw"><div class="bx"><b>Always</b><br>CLAUDE.md</div><div class="bx"><b>For one kind of task</b><br>skill or command</div><div class="bx"><b>Must never be skipped</b><br>hook</div></div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Universal standards as a skill</td><td>CLAUDE.md</td></tr><tr><td class="no">Long task procedure in CLAUDE.md</td><td>A skill, loaded on demand</td></tr><tr><td class="no">Edit the team's skill to your taste</td><td>Make your own copy with another name</td></tr></table><details><summary>Problem → Response (6)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Team command</td><td><code>.claude/commands/</code></td></tr><tr><td>Personal command</td><td><code>~/.claude/commands/</code></td></tr><tr><td>Verbose skill output</td><td><code>context: fork</code></td></tr><tr><td>Skill must be limited</td><td><code>allowed-tools</code></td></tr><tr><td>User forgets the argument</td><td><code>argument-hint</code></td></tr><tr><td>Always-on standard</td><td><code>CLAUDE.md</code>, not a skill</td></tr></table></details>
+<h3>3.3 Path rules <small>[Guide]</small></h3>
+<p>A file in <code>.claude/rules/</code> can list <code>paths</code> globs in its frontmatter. It loads only when Claude works on matching files. This is the answer when the same kind of file, such as tests, is spread over many folders.</p>
+
+<div class="ex"><b>Example.</b> Test files sit next to their components all over the repository. One rule file covers them all.<pre># .claude/rules/testing.md
+---
+paths:
+  - "**/*.test.tsx"
+---
+Use Testing Library. No snapshot-only tests.</pre></div><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Copy CLAUDE.md into every folder</td><td>One rule with a glob</td></tr><tr><td class="no">Put it in the root file and hope</td><td>Load it by path</td></tr><tr><td class="no">Make it a skill the model may skip</td><td>A path rule applies automatically</td></tr></table><details><summary>Problem → Response (3)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Rules only for one file type</td><td><code>paths</code> glob in <code>.claude/rules/</code></td></tr><tr><td>Files scattered across folders</td><td><code>**/*.test.tsx</code></td></tr><tr><td>Irrelevant rules waste context</td><td>Conditional loading</td></tr></table></details>
+<h3>3.4 Plan mode or direct work <small>[CC] [Guide]</small></h3>
+<p>Plan mode reads and proposes before editing. Use it for large changes across many files, architecture decisions, or several possible approaches. Fix a clear one-line bug directly. Read the plan carefully; changing a plan is cheaper than fixing bad code. An Explore subagent keeps long discovery output away from the main context.</p>
+
+<div class="ex"><b>Example.</b> Moving a monolith to services across 45 files: plan mode. A clear null-pointer fix in one function: just do it.</div><figure class="dg"><figcaption>Plan or act?</figcaption><div class="bx main">Large change or several approaches?</div><div class="ar">↓</div><div class="rw"><div class="bx"><b>Yes</b><br>plan mode, then implement</div><div class="bx"><b>No</b><br>direct execution</div></div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Run a 45-file migration directly</td><td>Plan first</td></tr><tr><td class="no">Wait until it gets hard to start planning</td><td>The requirements already show it is complex</td></tr><tr><td class="no">Plan mode for a one-line fix</td><td>Direct execution</td></tr></table><details><summary>Problem → Response (4)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Large multi-file migration</td><td>Plan mode</td></tr><tr><td>Several valid architectures</td><td>Plan mode</td></tr><tr><td>Single bug with clear stack trace</td><td>Direct execution</td></tr><tr><td>Verbose discovery phase</td><td>Explore subagent</td></tr></table></details>
+<h3>3.5 Improving results step by step <small>[Guide]</small></h3>
+<ul>
+<li>Instructions are read in different ways: give two or three input and output examples.</li>
+<li>Write tests first and share the failures.</li>
+<li>Unfamiliar area: let Claude interview you before it builds.</li>
+<li>Problems that affect each other: report them together. Independent ones: one at a time.</li>
+</ul>
+
+<div class="ex"><b>Example.</b> Claude keeps formatting dates differently. Show the transformation instead of describing it again.<pre>Input:  "March 5, 2024"   Output: "2024-03-05"
+Input:  "5/3/24 (EU)"     Output: "2024-03-05"
+Input:  "sometime soon"   Output: null</pre></div><figure class="dg"><figcaption>Test-driven loop</figcaption><div class="bx ">Write tests for behavior and edge cases</div><div class="ar">↓</div><div class="bx ">Claude implements</div><div class="ar">↓</div><div class="bx ">Share the exact failures</div><div class="ar">↓</div><div class="bx ">Repeat until the tests pass</div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Rephrase the same instruction</td><td>Give input/output examples</td></tr><tr><td class="no">“Handle edge cases well”</td><td>Give the specific failing input and expected output</td></tr><tr><td class="no">Fix linked problems one at a time</td><td>Report them together</td></tr></table><details><summary>Problem → Response (5)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Prose is interpreted inconsistently</td><td>2–3 input/output examples</td></tr><tr><td>Behavior needs to be exact</td><td>Write tests, share failures</td></tr><tr><td>Unfamiliar domain</td><td>Interview pattern</td></tr><tr><td>Interacting bugs</td><td>Fix all in one message</td></tr><tr><td>Independent bugs</td><td>Fix one at a time</td></tr></table></details>
+<h3>3.6 CI/CD <small>[CC] [Guide]</small></h3>
+<p>Use <code>claude -p</code> so the job does not wait for input. Use <code>--output-format json</code> with <code>--json-schema</code> for machine-readable results. In unattended runs, allow only the needed tools. Give Claude the existing tests so it does not write duplicates. On a second review, pass the earlier findings and ask for new or unresolved ones only.</p>
+<p class="no">Wrong: reviewing with <code>--continue</code> in the session that wrote the code. Start a fresh one.</p>
+
+<div class="ex"><b>Example.</b> A CI review step that cannot hang and returns JSON.<pre>claude -p "Review this diff for bugs" \
+  --output-format json \
+  --json-schema "$(cat findings.schema.json)"</pre></div><figure class="dg"><figcaption>CI review</figcaption><div class="bx ">Code is generated in one session</div><div class="ar">↓</div><div class="bx ">A new <code>-p</code> run reviews only the diff</div><div class="ar">↓</div><div class="bx ">JSON findings become PR comments</div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Run without <code>-p</code></td><td><code>-p</code> for non-interactive mode</td></tr><tr><td class="no">Review in the session that wrote the code</td><td>A fresh, independent run</td></tr><tr><td class="no">Generate tests without seeing existing ones</td><td>Provide the existing tests and standards</td></tr></table><details><summary>Problem → Response (6)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Job hangs for input</td><td><code>-p</code> / <code>--print</code></td></tr><tr><td>Output must be machine-readable</td><td><code>--output-format json</code> + <code>--json-schema</code></td></tr><tr><td>Duplicate review comments</td><td>Provide prior findings</td></tr><tr><td>Duplicate generated tests</td><td>Provide existing tests</td></tr><tr><td>Low-value tests</td><td>Standards in <code>CLAUDE.md</code></td></tr><tr><td>Self-review misses issues</td><td>Independent review instance</td></tr></table></details>
+<h3>Long runs and checking them <small>[CC]</small></h3>
+<p><code>/compact</code> frees context; add instructions saying what to keep. Rewind returns to a checkpoint. Separate worktrees stop two sessions from editing the same files. The less you watched a run, the more you check it: read the real <b>diff</b>, not the summary; make tests a gate; get a second opinion from a fresh session. A plugin runs code with your permissions, so read it before installing.</p>
+</section>
+
+<section id="d4">
+<h2>D4. Prompt Engineering and Structured Output (20%)</h2>
+
+<h3>4.1 Clear criteria <small>[API] [Guide]</small></h3>
+<p>Say what to report <b>and</b> what to skip. "Flag a comment only when it contradicts the code" works. "Be conservative" or "only high confidence" does not. Give code examples for each severity level. If one category produces many false positives, turn it off while you fix it, because people stop trusting the whole tool.</p>
+<p>Basics from the course: be clear and direct, be specific about the output, and use XML tags to separate instructions from data.</p>
+
+<div class="ex"><b>Example.</b> Vague and explicit versions of one rule.<pre>VAGUE:    "Be conservative about comments."
+EXPLICIT: "Flag a comment only when it contradicts
+           the code. Do not flag terse comments."</pre></div><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">“Be conservative”, “only high confidence”</td><td>State what to report and what to skip</td></tr><tr><td class="no">Keep a noisy category switched on</td><td>Turn it off until the prompt is fixed</td></tr><tr><td class="no">Severity names with no examples</td><td>A code example for each level</td></tr></table><details><summary>Problem → Response (4)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Vague review result</td><td>Explicit report / skip criteria</td></tr><tr><td>Many false positives</td><td>Disable noisy category, then fix</td></tr><tr><td>Inconsistent severity</td><td>Code examples per level</td></tr><tr><td>"Be conservative" has no effect</td><td>Categorical criteria</td></tr></table></details>
+<h3>4.2 Few-shot examples <small>[API] [Guide]</small></h3>
+<p>Use examples when instructions give uneven results. Choose two to four <b>hard</b> cases and explain why each answer is right. Show the output format you want. Include an acceptable pattern as well as a real problem. Examples of different document layouts reduce missing fields.</p>
+
+<div class="ex"><b>Example.</b> One hard example with its reason.<pre>&lt;example&gt;
+  &lt;input&gt;"Great, another delayed flight!"&lt;/input&gt;
+  &lt;output&gt;negative&lt;/output&gt;
+  &lt;why&gt;Sarcasm: positive words, bad event.&lt;/why&gt;
+&lt;/example&gt;</pre></div><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Only easy examples</td><td>Ambiguous cases with reasons</td></tr><tr><td class="no">Longer and longer instructions</td><td>2–4 targeted examples</td></tr><tr><td class="no">One document layout only</td><td>Show varied layouts</td></tr></table><details><summary>Problem → Response (4)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Inconsistent output format</td><td>Examples of the exact format</td></tr><tr><td>Ambiguous cases judged wrongly</td><td>2–4 examples with reasoning</td></tr><tr><td>Good code flagged as a bug</td><td>Show acceptable vs real issue</td></tr><tr><td>Empty fields from varied documents</td><td>Examples of each structure</td></tr></table></details>
+<h3>4.3 Structured output <small>[API] [Guide]</small></h3>
+<p>Tool use with a JSON schema removes syntax errors. It does <b>not</b> remove meaning errors, such as totals that do not add up. If information may be absent, make the field optional or nullable, or the model may invent it. Add <code>"other"</code> plus a detail field, or <code>"unclear"</code>, to enums.</p>
+<p class="cue">The API course also shows prefill with stop sequences. The lesson notes that Claude 4.6 and later reject a prefilled last message, so use structured output or tool use.</p>
+
+<div class="ex"><b>Example.</b> Fields that may be missing are nullable, and the enum has an escape.<pre>"due_date": {"type": ["string", "null"]},
+"category": {"enum": ["invoice","receipt","other","unclear"]},
+"category_detail": {"type": ["string", "null"]}</pre></div><figure class="dg"><figcaption>What catches what</figcaption><div class="bx "><code>tool_use</code> + JSON schema: syntax and shape</div><div class="ar">↓</div><div class="bx ">Code checks: meaning, sums, dates</div><div class="ar">↓</div><div class="bx ">Human review: what code cannot decide</div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Make every field required</td><td>Nullable when the source may lack it</td></tr><tr><td class="no">Think a schema makes values correct</td><td>Add semantic validation</td></tr><tr><td class="no">Rely on “reply in JSON only”</td><td>Use tool use with a schema</td></tr></table><details><summary>Problem → Response (6)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Broken JSON</td><td><code>tool_use</code> + JSON schema</td></tr><tr><td>Invented values</td><td>Optional / nullable field</td></tr><tr><td>Category not in the list</td><td><code>"other"</code> + detail field</td></tr><tr><td>Ambiguous value</td><td><code>"unclear"</code> enum</td></tr><tr><td>Unknown document type</td><td><code>tool_choice: "any"</code></td></tr><tr><td>Inconsistent source formats</td><td>Normalization rules in prompt</td></tr></table></details>
+<h3>4.4 Validation and retry <small>[Guide]</small></h3>
+<p>Retry with three things: the original document, the failed output, and the exact error. Retrying helps with format and structure. It cannot help when the information is not in the source.</p>
+<table>
+<tr><th>Problem</th><th>Response</th></tr>
+<tr><td>Wrong type, missing required field</td><td>Schema validation</td></tr>
+<tr><td>Totals differ, impossible date, unknown ID</td><td>Custom semantic check</td></tr>
+<tr><td>Source contradicts itself</td><td>Flag the conflict</td></tr>
+<tr><td>Same false positive again and again</td><td>Log the pattern and improve the prompt</td></tr>
+</table>
+
+<div class="ex"><b>Example.</b> The line items add to 90 but the total says 100. Send the document, the failed output and this exact message: “line_items sum to 90, stated_total is 100.” If the document itself is inconsistent, set <code>conflict_detected</code> to true.</div><figure class="dg"><figcaption>Retry with feedback</figcaption><div class="bx ">Extract</div><div class="ar">↓</div><div class="bx ">Validate in code</div><div class="ar">↓</div><div class="bx ">Fixable? Retry with document + output + error</div><div class="ar">↓</div><div class="bx ">Not in the source? return null or send to a person</div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Send only “try again”</td><td>Include the specific error</td></tr><tr><td class="no">Retry for information that is not there</td><td>Return null or escalate</td></tr><tr><td class="no">Ignore why users dismiss findings</td><td>Record <code>detected_pattern</code> and analyze it</td></tr></table><details><summary>Problem → Response (8)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>JSON syntax error</td><td><code>tool_use</code> + JSON Schema</td></tr><tr><td>Wrong field type</td><td>Schema / Pydantic validation</td></tr><tr><td>Line items do not sum to total</td><td>Semantic validation + retry</td></tr><tr><td>Value placed in the wrong field</td><td>Error feedback + retry</td></tr><tr><td>Dates in an impossible order</td><td>Cross-field validator + retry</td></tr><tr><td>Information absent from source</td><td><code>null</code> or human review (no retry)</td></tr><tr><td>Source contradicts itself</td><td>Flag conflict + human review</td></tr><tr><td>Same false positive repeats</td><td><code>detected_pattern</code> analysis + prompt fix</td></tr></table></details>
+<h3>4.5 Batch API <small>[Guide]</small></h3>
+<p>Half the price, up to 24 hours, no latency promise. Good for overnight and weekly jobs. Not for anything a person is waiting on, such as a pre-merge check. Use <code>custom_id</code> to match results and resubmit only failures. Test the prompt on a sample first. For a 30-hour deadline, submit every 4 to 6 hours.</p>
+
+<div class="ex"><b>Example.</b> A report must be ready within 30 hours and a batch may take 24. That leaves 6 hours of waiting, so submit every 4–6 hours.</div><figure class="dg"><figcaption>Batch or live?</figcaption><div class="bx main">Is anyone waiting?</div><div class="ar">↓</div><div class="rw"><div class="bx"><b>Yes</b><br>synchronous API</div><div class="bx"><b>No</b><br>Batch API: half price, up to 24 h</div></div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Batch a pre-merge check</td><td>Call synchronously</td></tr><tr><td class="no">Assume batches usually finish fast</td><td>Plan for 24 hours</td></tr><tr><td class="no">Resubmit the whole batch after failures</td><td>Resubmit failed <code>custom_id</code>s only</td></tr></table><details><summary>Problem → Response (7)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Overnight or weekly job</td><td>Message Batches API</td></tr><tr><td>User or merge is waiting</td><td>Synchronous API</td></tr><tr><td>30-hour SLA</td><td>Submit every 4 hours</td></tr><tr><td>Some requests failed</td><td>Resubmit failures by <code>custom_id</code></td></tr><tr><td>Document too long</td><td>Chunk and resubmit</td></tr><tr><td>Large volume, untested prompt</td><td>Refine on a sample first</td></tr><tr><td>Needs multi-turn tool calls</td><td>Not batch</td></tr></table></details>
+<h3>4.6 Multiple reviewers and passes <small>[CC] [Guide]</small></h3>
+<p>An independent instance finds more than self-review or extra thinking in the same session. Use per-file passes plus an integration pass. A confidence score on each finding can help route human review, after calibration.</p>
+
+<div class="ex"><b>Example.</b> A reviewer instance receives only the diff and the criteria, not the author's reasoning.</div><figure class="dg"><figcaption>Independent review</figcaption><div class="bx main">Diff + review criteria</div><div class="ar">↓ ↑</div><div class="rw"><div class="bx ">Reviewer: file 1</div><div class="bx ">Reviewer: file 2</div><div class="bx ">Integration reviewer</div></div><p class="nt">None of them sees the author's reasoning.</p></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Ask the author to review itself</td><td>Use an independent instance</td></tr><tr><td class="no">Use a bigger context window</td><td>Split into focused passes</td></tr><tr><td class="no">Report only what 2 of 3 runs agree on</td><td>That hides real bugs found once</td></tr></table><details><summary>Problem → Response (4)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Model approves its own code</td><td>Independent instance</td></tr><tr><td>Large multi-file review</td><td>Per-file + cross-file passes</td></tr><tr><td>Contradictory findings</td><td>Split into focused passes</td></tr><tr><td>Which findings need a human</td><td>Confidence per finding</td></tr></table></details>
+<h3>Grounding a prompt <small>[Assoc]</small></h3>
+<p>Prevent invented facts before checking for them:</p>
+<ul>
+<li>Allow "the documents do not cover this". Without that permission, a model tends to fill the gap.</li>
+<li>Limit the answer to the supplied sources.</li>
+<li>Ask for a checkable location for each claim, such as a section number.</li>
+<li>For long documents, extract the exact quotes first, then analyze them.</li>
+</ul>
+
+<h3>Diagnose before you change <small>[Assoc]</small></h3>
+<p>Ask <b>when</b> the output went wrong. The timing points to the cause.</p>
+<table>
+<tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+<tr><td>Wrong from the first answer</td><td>Prompt is under-specified</td><td>Add context, criteria, format</td></tr>
+<tr><td>Good at first, worse later</td><td>Context overload</td><td>Fresh start with a summary, or a standing instruction</td></tr>
+<tr><td>One kind of error, such as wrong numbers</td><td>Wrong feature or model</td><td>Run the calculation in code</td></tr>
+<tr><td>It used to work</td><td>Stale configuration</td><td>Update instructions, knowledge, skills</td></tr>
+</table>
+<p>Check the cheap causes first. "Use the biggest model" and "Claude cannot do this" come last. Some requests simply do not fit, such as predicting an exact future number; reshape them into a range with assumptions. When a fix works, save it in configuration so nobody has to find it again.</p>
+
+<h3>Testing a prompt <small>[API]</small></h3>
+<p>Build a test set, run the prompt, grade, change one thing, and compare. <b>Code graders</b> check objective things such as valid JSON. <b>Model graders</b> judge quality and task following. Human review is flexible but slow.</p>
+</section>
+
+<section id="d5">
+<h2>D5. Context Management and Reliability (15%)</h2>
+
+<h3>5.1 Keeping facts in long conversations <small>[Assoc] [Guide]</small></h3>
+<p>Summaries lose detail. Keep amounts, dates and order numbers in a separate <b>case facts</b> block and include it in every request. Trim large tool results to the fields you need. Put the key summary at the top and use section headings, because material in the middle is easily missed. The API keeps no memory; send the history yourself.</p>
+<p class="no">Wrong: a bigger context window as the fix.</p>
+
+<div class="ex"><b>Example.</b> A case facts block repeated in every request.<pre>&lt;case_facts&gt;
+  customer: C-881 | order: ORD-12345
+  amount: $84.20  | promised: refund by Dec 3
+&lt;/case_facts&gt;</pre></div><figure class="dg"><figcaption>A long prompt, ordered well</figcaption><div class="bx ">Case facts and key summary (top)</div><div class="ar">↓</div><div class="bx ">Sections with clear headings</div><div class="ar">↓</div><div class="bx ">Trimmed tool results</div><div class="ar">↓</div><div class="bx ">The current question</div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Summarize numbers and dates</td><td>Keep them in a case facts block</td></tr><tr><td class="no">Keep all 40 fields of a lookup</td><td>Keep the 5 that matter</td></tr><tr><td class="no">Bury key information in the middle</td><td>Put it first, with headings</td></tr></table><details><summary>Problem → Response (5)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Numbers lost in summaries</td><td>Case facts block</td></tr><tr><td>Middle content missed</td><td>Summary first + section headers</td></tr><tr><td>Bulky tool output</td><td>Keep relevant fields only</td></tr><tr><td>Model forgets the conversation</td><td>Send full history</td></tr><tr><td>Downstream agent has little context</td><td>Return structured key facts</td></tr></table></details>
+<h3>5.2 Escalation <small>[Guide]</small></h3>
+<ul>
+<li>The customer asks for a human: escalate at once.</li>
+<li>Policy does not cover the case, or you cannot make progress: escalate.</li>
+<li>Customer is angry but the issue is solvable: acknowledge and solve; escalate if they ask again.</li>
+<li>Several accounts match: ask for more identifying information. Do not guess.</li>
+</ul>
+<p class="no">Wrong: deciding by sentiment score or by the model's own confidence.</p>
+
+<div class="ex"><b>Example.</b> “I want to talk to a person.” Do not investigate first. Escalate with a summary.</div><figure class="dg"><figcaption>Escalate?</figcaption><div class="bx main">What is happening?</div><div class="ar">↓</div><div class="rw"><div class="bx"><b>Asked for a human</b><br>escalate now</div><div class="bx"><b>Policy gap or no progress</b><br>escalate</div><div class="bx"><b>Upset, but solvable</b><br>solve; escalate if asked again</div></div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Escalate by sentiment score</td><td>Use explicit criteria with examples</td></tr><tr><td class="no">Trust the model's confidence</td><td>Criteria, not self-rating</td></tr><tr><td class="no">Pick the likeliest of several accounts</td><td>Ask for another identifier</td></tr></table><details><summary>Problem → Response (6)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Customer asks for a human</td><td>Escalate immediately</td></tr><tr><td>Frustrated but solvable</td><td>Acknowledge + resolve</td></tr><tr><td>Customer insists again</td><td>Escalate</td></tr><tr><td>Policy silent or ambiguous</td><td>Escalate</td></tr><tr><td>Multiple customer matches</td><td>Ask for another identifier</td></tr><tr><td>Unclear when to escalate</td><td>Criteria + few-shot</td></tr></table></details>
+<h3>5.3 Errors between agents <small>[Guide]</small></h3>
+<p>A subagent should retry small temporary problems itself. If it still fails, it reports the failure type, what it tried, partial results, and other options. The final report should show what is well supported and what is missing.</p>
+<p class="no">Wrong: a vague "search unavailable", an empty result that looks like success, or stopping the whole job.</p>
+
+<div class="ex"><b>Example.</b> A search subagent times out on one source.<pre>{"status": "partial",
+ "failure": "timeout", "tried": "query 'solar 2025'",
+ "partial_results": 3,
+ "alternatives": ["narrower query", "other source"]}</pre></div><figure class="dg"><figcaption>Error path</figcaption><div class="bx ">Subagent retries a transient error</div><div class="ar">↓</div><div class="bx ">Still failing: report type, attempts, partial results</div><div class="ar">↓</div><div class="bx ">Coordinator decides: retry, reroute, or continue</div><div class="ar">↓</div><div class="bx ">Final report states the coverage gap</div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">“search unavailable”</td><td>Structured failure details</td></tr><tr><td class="no">Return an empty result as success</td><td>Say that access failed</td></tr><tr><td class="no">Stop the whole workflow</td><td>Continue with partial results and mark the gap</td></tr></table><details><summary>Problem → Response (4)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Transient failure</td><td>Local retry</td></tr><tr><td>Cannot recover</td><td>Failure type + attempted + partial results</td></tr><tr><td>Empty result looks like failure</td><td>Distinguish the two</td></tr><tr><td>One source unavailable</td><td>Continue + annotate coverage gap</td></tr></table></details>
+<h3>5.4 Large codebases <small>[CC] [Assoc] [Guide]</small></h3>
+<p>After a long session, answers drift toward general guesses and early instructions fade. Write findings to a <b>scratchpad</b> file, send detailed searches to subagents, save state for recovery, and use <code>/compact</code>. If a session has degraded, carry a short summary of decisions and open questions into a fresh one.</p>
+
+<div class="ex"><b>Example.</b> After two hours Claude says “services like this typically use …” instead of naming the class it found. Write findings to <code>notes.md</code> and read it before the next question.</div><figure class="dg"><figcaption>Keep the main context small</figcaption><div class="bx main">Main session + scratchpad file</div><div class="ar">↓ ↑</div><div class="rw"><div class="bx ">Subagent: find tests</div><div class="bx ">Subagent: trace refunds</div></div><p class="nt">Only short summaries come back.</p></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Trust a long session's memory</td><td>Keep a scratchpad file</td></tr><tr><td class="no">Put all search output in the main context</td><td>Delegate to subagents</td></tr><tr><td class="no">Start over after a crash</td><td>Save state in a manifest and reload it</td></tr></table><details><summary>Problem → Response (5)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Answers turn generic</td><td>Scratchpad file</td></tr><tr><td>Verbose exploration</td><td>Delegate to subagents</td></tr><tr><td>Context is filling up</td><td><code>/compact</code></td></tr><tr><td>Crash during a long task</td><td>State manifest and reload</td></tr><tr><td>Next phase needs prior findings</td><td>Inject a summary</td></tr></table></details>
+<h3>5.5 Human review <small>[Assoc] [Guide]</small></h3>
+<p>97% overall accuracy can hide a weak document type or field, so measure each one. Keep sampling even high-confidence results, with <b>stratified</b> sampling: higher rates for higher risk. Calibrate confidence against labeled data. Confident wording is not evidence of accuracy.</p>
+<p>[Assoc] Check output against three things: what you asked for, the source material, and the standards of your field. Check <b>accuracy</b> (is it right?) and <b>completeness</b> (is anything missing?) separately; a confident summary of easy files can hide silence on the hard one. A review is required when the stakes are high, the action cannot be undone, outsiders will see it, or a law or contract applies. If repeated prompting stops improving the result, hand it to an expert. Also verify any claim that an external action was done.</p>
+
+<div class="ex"><b>Example.</b> Overall accuracy is 97%, but handwritten receipts are 70%. Automating on the 97% figure would be a mistake.</div><figure class="dg"><figcaption>Routing for review</figcaption><div class="bx ">Field-level confidence, calibrated on labeled data</div><div class="ar">↓</div><div class="bx ">Low confidence or conflict: human first</div><div class="ar">↓</div><div class="bx ">High confidence: stratified random sample</div><div class="ar">↓</div><div class="bx ">Track accuracy by document type and field</div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Trust the overall average</td><td>Break it down by type and field</td></tr><tr><td class="no">Never check high-confidence results</td><td>Keep sampling them</td></tr><tr><td class="no">Set thresholds on raw confidence</td><td>Calibrate first</td></tr></table><details><summary>Problem → Response (4)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>High overall accuracy hides weak spots</td><td>Accuracy by type and field</td></tr><tr><td>Errors in high-confidence results</td><td>Stratified random sampling</td></tr><tr><td>Confidence threshold is arbitrary</td><td>Calibrate on labeled set</td></tr><tr><td>Limited reviewers</td><td>Route low-confidence and ambiguous first</td></tr></table></details>
+<h3>5.6 Sources and conflicts <small>[API] [Guide]</small></h3>
+<p>Keep each claim linked to its source through every summary. When sources disagree, show both values with their sources and methods. Add dates, so that a change over time is not mistaken for a conflict. Separate settled facts from disputed ones. The Citations feature returns the exact supporting text from a document.</p>
+<div class="ex"><b>Example.</b> Two shares, 12% (2023 survey) and 18% (2025 filing). Show both with source and date. It may be change over time, not a conflict.</div><figure class="dg"><figcaption>Keep the source attached</figcaption><div class="bx ">Subagent: claim + source + date</div><div class="ar">↓</div><div class="bx ">Synthesis keeps the pairs</div><div class="ar">↓</div><div class="bx ">Report separates settled and disputed</div></figure><table class="ap"><tr><th>✗ Anti-pattern</th><th>✓ Do this instead</th></tr><tr><td class="no">Summaries that drop sources</td><td>Keep claim-source mappings</td></tr><tr><td class="no">Pick or average conflicting values</td><td>Show both, attributed</td></tr><tr><td class="no">Force everything into one format</td><td>Tables for numbers, prose for news, lists for technical findings</td></tr></table><details><summary>Problem → Response (5)</summary><table><tr><th>Problem</th><th>Response</th></tr><tr><td>Sources lost in synthesis</td><td>Claim–source mapping</td></tr><tr><td>Sources disagree</td><td>Report both with attribution</td></tr><tr><td>Old and new figures look conflicting</td><td>Require publication dates</td></tr><tr><td>Certain and disputed mixed</td><td>Separate sections</td></tr><tr><td>Everything flattened to prose</td><td>Table, prose or list by content</td></tr></table></details>
+</section>
+
+<section id="last">
+<h2>Last page: cues to answers</h2>
+<table>
+<tr><th>You see</th><th>Think</th></tr>
+<tr><td>must always, financial, identity</td><td>code gate or hook</td></tr>
+<tr><td>steps never vary</td><td>fixed workflow</td></tr>
+<tr><td>inconsistent depth across files</td><td>multi-pass review</td></tr>
+<tr><td>wrong tool chosen</td><td>better descriptions</td></tr>
+<tr><td>too many false positives</td><td>explicit criteria</td></tr>
+<tr><td>inconsistent format</td><td>few-shot, or schema</td></tr>
+<tr><td>invented values</td><td>nullable fields</td></tr>
+<tr><td>someone is waiting</td><td>not the Batch API</td></tr>
+<tr><td>reviews its own work</td><td>fresh instance</td></tr>
+<tr><td>numbers lost after many turns</td><td>case facts block</td></tr>
+<tr><td>sources disagree</td><td>show both, with sources</td></tr>
+<tr><td>bigger model, longer prompt</td><td>usually a wrong answer</td></tr>
+</table>
+<p class="rule">The last row is a hint, not a rule. Read the scenario first.</p>
+</section>
+</main>
+<script>
+document.getElementById("openall").onclick=()=>{const d=[...document.querySelectorAll("details")],o=d.some(x=>!x.open);d.forEach(x=>x.open=o)};
+</script>
+</body>
+</html>

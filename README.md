@@ -7,7 +7,7 @@
 [English](README.en.md)
 
 2026-12-19에 Pearson VUE 시험장에서 Claude Certified Architect – Foundations(CCAR-F)를 보고 합격했어요.
-생각보다 어려웠어요. 어떻게 공부했는지 남겨 둡니다.
+생각보다 어려웠어요. 어떻게 공부했는지 남겨 봅니다.
 
 바로가기: [아침 영어 문제 35](https://demonicksj.github.io/ccar-f-study-guide/morning/) / [모의 문제](https://demonicksj.github.io/ccar-f-study-guide/quiz/) / [도메인별 요약](#도메인별-요약)
 

@@ -103,7 +103,7 @@ A research system built on the Claude Agent SDK has a coordinator agent that mus
 
 ### Audio study in the car (while commuting, spoken answers)
 
-I listened to explanations on a voice call and answered out loud. The questions were not saved.
+On my commute I studied by voice with Claude Duet. Claude explained the concepts domain by domain, asked questions in Korean, and I answered out loud. When I answered in English, it also explained clearly why I was right or wrong. These questions were not saved.
 
 | Date | Topics |
 |---|---|

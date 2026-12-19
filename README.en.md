@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/badge.png" alt="Claude Certified Architect - Foundations" width="160" />
+</p>
+
 # CCAR-F: how I passed
 
 [한국어](README.md)

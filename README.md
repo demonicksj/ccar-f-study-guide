@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/badge.png" alt="Claude Certified Architect - Foundations" width="160" />
+</p>
+
 # CCAR-F 합격 후기
 
 [English](README.en.md)
